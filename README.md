@@ -99,6 +99,35 @@ The other device stands in only until Power off; your choice never changes by it
 
 ---
 
+## Using an RTL-SDR stick on another computer (rtl_tcp)
+
+An RTL-SDR stick plugged into another computer on your network, a Raspberry Pi say, can be used as if it were plugged in here, through **rtl_tcp**, the stick's own network server. A web page can't talk to rtl_tcp directly, so **websockify** runs beside it and passes its data through unchanged. Like SDRconnect, this also works in **Firefox and Safari**.
+
+On a Raspberry Pi or other Linux computer with the stick, install them once:
+
+```sh
+sudo apt install -y rtl-sdr websockify
+```
+
+and start them (the first line it prints is that computer's address on your network):
+
+```sh
+hostname -I; rtl_tcp -a 127.0.0.1 -p 1234 & websockify 1235 127.0.0.1:1234
+```
+
+Then, in OFFgrid-SDR, choose **rtl_tcp** in *Settings → Device*, enter that address, press **Test**, then **Power on**. Both commands are also shown there, with **Copy** keys.
+
+- **Test** says which stick it found and whether your network **keeps up**, or, if it can't connect, what's wrong (the computer not answering, websockify or rtl_tcp not running, or rtl_tcp's own port typed instead of websockify's).
+- **The network:** the stick sends about **4.1 MB/s** (33 Mbit/s) at 2.048 MHz, continuously. A cable is best; Wi-Fi works if it's strong.
+- **An RTL-SDR Blog V4** needs the RTL-SDR Blog driver's rtl_tcp for HF. The ordinary one from `apt` doesn't know the V4.
+- **If rtl_tcp says `usb_claim_interface error -6`,** Linux's TV driver has the stick: see the guide.
+- **Each stick keeps its own RF gain for each band,** and the address (with the last five that worked) is kept and goes into backups.
+- **No password:** anyone on your network can use the stick, so don't open its port to the internet.
+
+**The full guide, [RTL-TCP.md](RTL-TCP.md),** covers starting both at boot, the V4 driver, two sticks on one computer, Windows and macOS, a slow network, and troubleshooting.
+
+---
+
 ## Decoders
 
 - **DAB and DAB+:** the multiplex's name and stations to pick from, with the sound of either kind (DAB+ in HE-AAC, DAB in MP2, at any bit rate). For each station it shows the format, bit rate, programme type, "now playing" text, and logo or SlideShow pictures where the multiplex sends them. Your last station on each multiplex is remembered.
