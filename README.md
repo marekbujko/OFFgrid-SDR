@@ -10,23 +10,28 @@ The operating system is irrelevant. run up on a Chromebook, Mac, Linux or Window
 
 ![OFFgrid-SDR on FM, with RDS and the tuning dial](screenshots/FM.png)
 
-## What's new in 3.2
+## What's new in 3.3
 
-The data lists release: every decoder's results in proper lists, an offline map, and a Ham tab.
+Weak stations, a stick across the network, and the radio down to 10 kHz.
 
-- **The data lists.** Every decoder's list now works the same way: click a column heading to sort by it, and click a row to open it and see everything about it. Distances in km or miles (**Settings → Location → Distances**).
-  - **APRS:** by station or all packets, who's heard direct and who through a digipeater, weather stations, telemetry, and each station's track.
-  - **FT8, FT4 and WSPR:** by station, one row a callsign with its country, grid and distance; open it for the whole exchange.
-  - **AIS:** nautical miles and knots, each vessel's flag, when it passes closest to you, and its track; filter by type, or moving only.
-  - **ACARS and VDL2:** by aircraft, with its flight and all its messages. VDL2 shows just the readable messages to start with, and names every frame from one message.
-  - **DSC** calls with distress pinned at the top, and **NAVTEX** messages with repeats folded into one row.
-- **A map, offline.** A **Map** button in the APRS, AIS, ACARS and VDL2 boxes shows them on a map of the whole world, built in, so no internet is needed. It follows new arrivals, and fades out what hasn't been heard for a while.
-- **Where aircraft are.** ACARS and VDL2 read aircraft position reports (including ADS-C), for the list and the map.
-- **A Ham tab.** The ham bands (2200 m to 70 cm) and CB, one click away, opening your last ham band.
-- **The band tabs in two rows:** broadcast listening above (FM, DAB, MW, LW, SW), the radio services below (Ham, WX, Air).
-- **The DAB tab by country:** shown only where DAB is on air or on trial.
-- **Report a problem:** a button in the help panel opens a new issue here on GitHub. The app sends nothing itself.
-- **Fixed:** going back to DAB, Air, WX or Ham returns to where you were last (even after a memory, Seek or AUTO), not to the channel's default.
+- **DX mode for weak stations** (FM, LW, MW and SW). A **DX** key (or press **X**) does what the DX chips in portable radios do, all the time, by how strong the station is; a strong station is left exactly as it is.
+  - **On FM** it cuts the treble as the signal falls, goes to mono sooner, and narrows the filter when a strong station next door reaches in. The volume stays the same.
+  - **On AM and SAM** it narrows the filter as a station weakens, or when a neighbour splashes in, never below 5 kHz, and changes it slowly, so fading doesn't make it pump.
+  - On the demo's faint stations it measured 7–8 dB clearer on FM and 2–5 dB on medium wave. Switch it off and your own settings are just as you left them.
+- **rtl_tcp: an RTL-SDR stick on another computer.** Plug the stick into a Raspberry Pi in the shed, say, and use it from here, through **rtl_tcp** and **websockify**. **Test** says which stick it found and whether your network keeps up, or what's wrong if it can't connect. See [RTL-TCP.md](RTL-TCP.md). (Thanks to **Ghaz75** for asking.)
+- **Down to 10 kHz.** Frequencies from 10 kHz can be typed, and the LW tab covers 10–500 kHz, for the VLF and LF stations, named on the spectrum: Grimeton's **SAQ** on 17.2 kHz (on Christmas Eve and Alexanderson Day), the navy transmitters, and the time signals **DCF77**, **MSF**, **WWVB** and **JJY**. Below 148 kHz the tuning step is 100 Hz. (Thanks to **jmparatte** for asking.)
+- **A slim console.** The **Slim ▾** tab folds the bottom console to one line, giving the spectrum and waterfall about 120 px more on a laptop. **Full ▴** brings it back, and your choice is kept.
+- **Keyboard shortcuts:** **C** switches the console between full and slim, **P** hides or shows the side panel, and **X** switches DX.
+- **AGC speed in AM and SAM:** Fast, Medium or Slow, for how quickly the volume follows a station through fading.
+- **RDS on weak stations:** the station's identity code (**PI**) is shown first, where the name goes, until the name arrives.
+- **The Journaline news reader,** easier to read, and opening beside the DRM box when the side panel is hidden.
+- **The self-test** always runs from the factory settings, so its results compare from one computer to another; your own settings are never used or changed.
+- **Fixed:**
+  - back on a ham band, the mode you were using there comes back (FT8 on 20 m stayed FT8);
+  - RDS could put letters of a weak station's name in the wrong place;
+  - the **Whine** key now shows what it found on the key itself;
+  - a notch can be placed at the far right of the notch strip;
+  - slow Morse no longer splits letters in pieces.
 
 The full list is in the app's help panel (**?**).
 
