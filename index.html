@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OFFgrid-SDR</title>
-<meta name="offgrid-version" content="3.2"><meta name="offgrid-date" content="2026-12-04"><!-- the version: change it here for a release (Check for updates reads this line from GitHub) -->
+<meta name="offgrid-version" content="3.3"><meta name="offgrid-date" content="2026-12-06"><!-- the version: change it here for a release (Check for updates reads this line from GitHub) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Cg fill='none' stroke='%23ffb000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 25 23 58M32 25 41 58M26.5 45h11M25 52h14'/%3E%3Cpath d='M24.5 13.5a10.5 10.5 0 0 0 0 15M39.5 13.5a10.5 10.5 0 0 1 0 15' opacity='.85'/%3E%3Cpath d='M17.5 7a20 20 0 0 0 0 28M46.5 7a20 20 0 0 1 0 28' opacity='.55'/%3E%3C/g%3E%3Ccircle cx='32' cy='21' r='4.5' fill='%23ffb000'/%3E%3C/svg%3E">
 <!-- Fully self-contained: fonts (IBM Plex, Barlow, Share Tech Mono: SIL OFL 1.1), radio libraries (Apache 2.0), FT8 (MIT), RNNoise (BSD / Apache 2.0), LAME (LGPL), FAAD2 (GPL 2 or later), libxaac (Apache 2.0) and pl_mpeg's MP2 decoder (MIT) are embedded below. No network access needed. -->
 <style>
@@ -443,7 +443,7 @@
   .rdsbox{position:absolute; left:12px; bottom:12px; max-width:min(480px, 62%); padding:8px 12px 7px; border-radius:4px;
           background:rgba(6,8,7,.88); border:1px solid #2a302c; border-left:3px solid var(--vfd-dim); box-shadow:0 4px 18px rgba(0,0,0,.5); pointer-events:none; z-index:2;}
   .rdstop{display:flex; align-items:baseline; gap:10px;}
-  .rdsps{font-family:var(--digits); font-size:1.5rem; color:var(--vfd); text-shadow:0 0 8px rgba(var(--vfd-rgb),.35); white-space:pre; letter-spacing:1px;}
+  .rdsps{font-family:var(--digits); font-size:1.5rem; color:var(--vfd); text-shadow:0 0 8px rgba(var(--vfd-rgb),.35); white-space:pre; letter-spacing:1px;} .rdsps.pionly{opacity:.8;}
   .rdspty{margin-left:auto; font-size:.76rem; color:#8fb6ea; border:1px solid #35507a; border-radius:2px; padding:1px 6px; white-space:nowrap;}
   .rdspty:empty{display:none;}
   .rdsrt{font-size:.92rem; color:var(--ink); margin:3px 0 5px; line-height:1.3; min-height:1.2em; overflow-wrap:anywhere;}
@@ -589,15 +589,39 @@
   .dablogobig img{max-width:min(80vw, 600px); max-height:80vh; border-radius:6px; box-shadow:0 10px 40px #000a; background:#fff1;}
   #drmBox .cwhead{display:flex; align-items:baseline; gap:6px; min-width:0;} #drmBox #drmState{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   #drmBox.logos .cwhead, #drmBox.logos #drmName{padding-right:86px;} #drmBox.logos #drmName{min-height:54px;}
-  .jlpanel{position:fixed; z-index:70; left:50%; top:50%; transform:translate(-50%,-50%); width:min(92vw, 620px); max-height:min(82vh, 640px); display:flex; flex-direction:column;
-    background:var(--s-plate); color:var(--s-ink); border:1px solid #3a403c; border-radius:6px; box-shadow:0 12px 40px #000a;}
-  .jlpanel[hidden]{display:none;} .jlhead{display:flex; align-items:center; gap:8px; padding:8px 10px; border-bottom:1px solid var(--edge);}
-  .jlhead #jlTitle{flex:1; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .jlbody{overflow-y:auto; padding:10px 14px; line-height:1.45; user-select:text; -webkit-user-select:text;}
-  .jlbody p{margin:0 0 .7em;} .jlbody .jlitem{display:block; width:100%; text-align:left; font:inherit; color:inherit; background:transparent; border:0; border-bottom:1px solid var(--edge); padding:7px 2px; cursor:pointer; box-shadow:none; border-radius:0;}
-  .jlbody .jlitem:hover{color:var(--vfd);} .jlbody .jlitem.dim{opacity:.5; cursor:default;} .jlbody table{border-collapse:collapse; width:100%;}
-  .jlbody .jlother{margin:14px 0 2px; font-size:.8rem; color:var(--ink-dim); font-weight:600;}
-  .jlbody td{padding:4px 8px 4px 0; vertical-align:top; border-bottom:1px solid var(--edge);} .jlinfo{padding:6px 12px; font-size:.75rem; color:var(--ink-dim); border-top:1px solid var(--edge);}
+  /* (from 3.3) the Journaline reader, restyled: Journaline sends only words (titles, menus, text, lists), no colours or
+     layout, so how it reads is up to the receiver: dark glass with an edge in the theme's colour, the station and page
+     title in the head, menus as rows with an arrow, text in a comfortable column, lists as a table with a header */
+  .jlpanel{position:fixed; z-index:70; left:50%; top:50%; transform:translate(-50%,-50%); width:min(92vw, 640px); max-height:min(82vh, 660px); display:flex; flex-direction:column;
+    background:linear-gradient(180deg, #101311, #0b0d0c); color:var(--s-ink); border:1px solid #2c322e; border-top:3px solid var(--vfd); border-radius:8px;
+    box-shadow:0 14px 44px #000b, 0 0 0 1px rgba(0,0,0,.6), 0 0 22px rgba(var(--vfd-rgb),.10); overflow:hidden;}
+  .jlpanel[hidden]{display:none;}
+  /* (beside the DRM box, when the side panel is hidden and there's room: placed by jlPlace) */
+  .jlpanel.beside{transform:none; top:auto;}
+  .jlhead{display:flex; align-items:center; gap:10px; padding:10px 12px 10px 14px; border-bottom:1px solid #222824; background:rgba(var(--vfd-rgb),.045);}
+  .jlhead .jlttl{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
+  .jlhead #jlKicker{font:600 .66rem/1.2 var(--ui); letter-spacing:.09em; text-transform:uppercase; color:var(--vfd); opacity:.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .jlhead #jlTitle{font:600 1.12rem/1.25 var(--ui); color:#eef1ea; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .jlhead .cwbtn{height:28px; padding:0 10px; font-size:.8rem;}
+  .jlhead #jlBack:disabled{display:none;}
+  .jlbody{overflow-y:auto; padding:6px 18px 16px; line-height:1.6; font-size:1rem; user-select:text; -webkit-user-select:text; scrollbar-width:thin; scrollbar-color:#3a403c transparent;}
+  .jlbody p{margin:.75em 0 0; max-width:64ch; color:#dde2d8;} .jlbody p:first-child{margin-top:.6em; color:#eef1ea;}
+  .jlbody b{color:#fff; font-weight:600;}
+  .jlbody .jlitem{display:flex; align-items:center; gap:10px; width:100%; text-align:left; font:inherit; font-size:1.02rem; color:#e6eae1; background:transparent; border:0;
+    border-bottom:1px solid #1f2521; border-left:3px solid transparent; padding:11px 10px 11px 9px; cursor:pointer; box-shadow:none; border-radius:0; transition:background .12s, border-color .12s;}
+  .jlbody .jlitem::after{content:"›"; margin-left:auto; font-size:1.3rem; line-height:1; color:var(--vfd); opacity:.75;}
+  .jlbody .jlitem:hover, .jlbody .jlitem:focus-visible{background:rgba(var(--vfd-rgb),.08); border-left-color:var(--vfd); color:#fff; outline:none;}
+  .jlbody .jlitem.dim{opacity:.45; cursor:default;} .jlbody .jlitem.dim::after{content:"";} .jlbody .jlitem.dim:hover{background:transparent; border-left-color:transparent;}
+  .jlbody .jlitem small{font-size:.72rem; color:var(--s-ink-dim);}
+  .jlbody .jlother{margin:18px 0 4px; font:600 .7rem/1.2 var(--ui); letter-spacing:.08em; text-transform:uppercase; color:var(--s-ink-dim);}
+  .jlbody table{border-collapse:collapse; width:100%; margin-top:8px; font-size:.95rem;}
+  .jlbody tr:first-child td{font:600 .7rem/1.3 var(--ui); letter-spacing:.07em; text-transform:uppercase; color:var(--vfd); border-bottom:1px solid rgba(var(--vfd-rgb),.35); padding-bottom:6px;}
+  .jlbody tr:first-child td b{color:inherit; font-weight:inherit;}
+  .jlbody tr:nth-child(even):not(:first-child) td{background:rgba(255,255,255,.025);}
+  .jlbody td{padding:7px 12px 7px 8px; vertical-align:top; border-bottom:1px solid #1f2521;}
+  .jlbody td:first-child{font-family:var(--digits); color:#e6eae1; white-space:nowrap;}
+  .jlbody tr:first-child td:first-child{font-family:var(--ui);}
+  .jlinfo{padding:7px 14px; font-size:.74rem; color:var(--s-ink-dim); border-top:1px solid #222824; background:rgba(0,0,0,.25);}
   #drmNow{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; line-height:1.3em; color:var(--vfd); font-style:italic;}
   #dabNow{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; min-height:2.6em; line-height:1.3em; color:var(--vfd); font-style:italic;}
   #dabSound{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; min-height:2.6em; line-height:1.3em;}
@@ -782,6 +806,7 @@
   .note{font-size:.8rem; color:var(--ink-dim); line-height:1.5; margin:0; padding:0 4px;}
   code{font-size:.85em; font-family:var(--digits);}
   .snbar{display:flex; gap:6px; margin:4px 0;} .snbar button{padding:4px 8px; font-size:.82rem;}
+  #whineBtn{min-width:6.5em;} #whineBtn.snok{color:#7fd18b;} #whineBtn.snnone{color:#ffb000;}
   #snCanvas{display:block; width:100%; height:48px; background:#05070a; border:1px solid #000; border-radius:3px; cursor:copy; touch-action:none;}
   .lpcheck{margin-bottom:2px;} .lpnote{display:block; font-size:.75rem; color:var(--ink-dim); margin:0 0 10px;}
 
@@ -841,7 +866,11 @@
 
   /* the device chooser (Settings and the setup) */
   .devchoose{margin:0 0 12px; padding:9px 11px; border:1px solid var(--edge-hi); border-radius:4px; background:var(--plate);} .devchoose label{display:block; margin:3px 0; cursor:pointer;}
-  .devchoose .sdrcrow{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 2px 22px;} .devchoose input[type=text]{flex:1; min-width:180px;}
+  .devchoose .sdrcrow{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 2px 22px;} .devchoose .tcprow{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 2px 22px;} .devchoose .tcprow[hidden]{display:none;}
+  .devchoose .tcpstep{margin:7px 0 3px;}
+  .devchoose .tcpline{display:flex; align-items:stretch; gap:6px; margin:0 0 4px;}
+  .devchoose .tcpcmd{flex:1; min-width:0; display:block; padding:7px 9px; background:var(--glass); color:var(--vfd); border:1px solid var(--edge); border-radius:4px; font:.78rem/1.45 var(--digits); white-space:pre-wrap; word-break:break-word; user-select:all; -webkit-user-select:all;}
+  .devchoose .tcpcopy{flex:none; align-self:center;} .devchoose .tcpcopy.done{color:var(--green);} .devchoose input[type=text]{flex:1; min-width:180px;}
   .devchoose .sdrcants{margin:6px 0 0 22px;} .devchoose .antrow{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:3px 0;} .devchoose .antrow > span:first-child{min-width:130px;}
   .devchoose .antcust input, .devchoose .antx input{width:70px;} .devchoose .antx{display:block; margin-top:4px;}
   .devchoose .devres{margin:4px 0 0 22px; font-size:.8rem;} .devchoose .devres.ok{color:var(--green);} .devchoose .devres.bad{color:var(--warn);} .devchoose .devhint{margin:4px 0 0 22px; font-size:.75rem; color:var(--ink-dim);}
@@ -1076,6 +1105,9 @@
   .topbar #modeBar button.lit, .topbar #modeBar button.switchon{color:var(--vfd);
     box-shadow:0 0 0 var(--lip), inset 0 3px 6px rgba(0,0,0,.85), inset 3px 0 0 var(--vfd), 0 1px 0 rgba(255,255,235,.07), inset 0 0 14px rgba(var(--vfd-rgb),.16) !important;}
   .topbar #stereoBar{gap:4px;} .topbar #stereoBar button{margin-top:0; border-radius:5px !important;}
+  /* (from 3.3) the DX key: lit in the theme's colour when on, like a mode key */
+  .topbar .dxkey{font-weight:700; letter-spacing:.06em;} .topbar .dxkey[hidden]{display:none;}
+  .topbar .dxkey.lit{background:var(--key-dark); border-color:var(--key-dark); color:var(--vfd); text-shadow:0 0 7px rgba(var(--vfd-rgb),.55); box-shadow:inset 0 2px 5px rgba(0,0,0,.8), inset 0 0 12px rgba(var(--vfd-rgb),.18) !important;}
   .topbar #stereoBar button.lit{box-shadow:0 0 0 var(--lip), inset 0 3px 6px rgba(0,0,0,.85), inset 3px 0 0 var(--acc), inset 0 0 14px color-mix(in srgb, var(--acc) 14%, transparent) !important;}
   /* the power key: orange and proud when off; pushed home and glowing when on */
   .app .tb-power{background:linear-gradient(180deg, #f2703a, #d9501a) !important; border-color:#8a320d !important; border-top-color:#ff9a6a !important;
@@ -1216,6 +1248,60 @@
 
   .app .badge.litebtn:disabled{opacity:.35; cursor:default;}      /* (from 3.0: LITE on DAB, DRM, AIS, VDL2; the span key on DAB) */
   @media (max-width:560px){ .tb-tools #kbdBtn, .tb-tools #fsBtn{display:none;} }
+  /* =========== (from 3.3) the slim console: the readout folded to one line, so the spectrum and waterfall get its height.
+     The tab on the readout's top edge switches between full and slim; the choice is kept (state.conSlim), full to begin with.
+     Kept: the frequency, the band, the clock, the lit lamps, the meter's bar and reading, OVL, S/N, the status line, Mute and
+     the volume. Left out: the dial (tune on the spectrum, the keys, the wheel or by typing), the meter's scale, the band's
+     range and the CPU and frame rates. Wide windows only: on phones and upright tablets the console stays as it is =========== */
+  .contab{display:none;}
+  @media (min-width:1251px), (min-width:901px) and (orientation:landscape){
+    .topbar .readout > .contab{display:block; position:absolute; top:-12px; right:16px; z-index:3; height:18px; padding:0 9px 0 8px; margin:0;
+      font:600 .62rem/16px var(--ui); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-dim); cursor:pointer;
+      background:var(--plate); border:1px solid var(--edge); border-radius:5px; box-shadow:inset 0 1px 0 var(--key-shine), 0 1px 3px rgba(0,0,0,.35);}
+    /* (one look in both states, only its words change; an edge in the theme's colour shows it's a key) */
+    .app .topbar .readout > button.contab, .app .topbar .readout > button.contab[aria-pressed]{transform:none !important; background:var(--plate) !important; color:var(--vfd) !important;
+      border:1px solid rgba(var(--vfd-rgb),.7) !important; text-shadow:0 0 5px rgba(var(--vfd-rgb),.35);
+      box-shadow:inset 0 1px 0 var(--key-shine), 0 0 6px rgba(var(--vfd-rgb),.22), 0 1px 3px rgba(0,0,0,.35) !important;}
+    .app .topbar .readout > button.contab:hover{background:var(--key-hover) !important; border-color:var(--vfd) !important;}
+    .topbar .readout > .contab:focus-visible{outline:2px solid var(--vfd); outline-offset:1px;}
+    .app.conslim .topbar .readout{flex-wrap:nowrap; padding:7px 0; margin-bottom:10px;}
+    .app.conslim .topbar .readout > .dialstrip{display:none;}
+    .app.conslim .tb-freq{display:flex; align-items:center; gap:12px; width:auto; flex:0 1 auto;}
+    .app.conslim .topbar .rtop{flex:0 1 auto; min-width:0; max-width:180px;}
+    .app.conslim .topbar .rtop #rangeText{display:none;}
+    .app.conslim .topbar .freq{font-size:clamp(1.7rem,2.2vw,2.2rem); margin:0; flex:none;}
+    .app.conslim .topbar .freq input{width:7.5ch; min-width:0; text-align:right;}     /* (typing a frequency: the box no wider than the digits) */
+    .app.conslim .topbar .tunedlabel{position:static; max-width:160px; flex:0 1 auto; text-align:left;}
+    .app.conslim .topbar .badges{margin:0; flex-wrap:nowrap; flex:none; align-items:center;}
+    .app.conslim .topbar .badges .badge:not(.on){display:none;}
+    .app.conslim .topbar .edithint{bottom:calc(100% + 14px);}
+    /* (the meter in two short lines: the bar and S/N, then the reading, OVL and the status line) */
+    .app.conslim .tb-meter{display:grid !important; grid-template-columns:auto auto auto minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:8px; row-gap:5px;
+      align-items:center; align-content:center; min-width:0 !important; flex:1 1 200px;}
+    .app.conslim .tb-meter .meter{grid-column:1 / 5; grid-row:1; height:10px; min-width:60px;}
+    .app.conslim .tb-meter .scale{display:none;}
+    .app.conslim .tb-meter .mval{display:contents;}
+    .app.conslim .tb-meter #meterSnr{grid-column:5; grid-row:1; margin:0; font-size:.84rem;}
+    .app.conslim .tb-meter #meterMode{grid-column:1; grid-row:2; font-size:.68rem; padding:1px 6px;}
+    .app.conslim .tb-meter #meterVal{grid-column:2; grid-row:2; font-size:1.05rem; overflow:visible; white-space:nowrap;}
+    .app.conslim .tb-meter #ovlBadge{grid-column:3; grid-row:2;}
+    .app.conslim .tb-meter .tb-status{grid-column:4 / 6; grid-row:2; min-width:0;}
+    .app.conslim .topbar .sysrow{display:none;}
+    .app.conslim .tb-freq{flex:0 0 auto;}
+    /* (the rail's tools (REC, settings, help, full screen) reach up beside the screen, so the console's row is only as
+       tall as the slim readout, not as tall as the tools) */
+    .app.conslim{grid-template-rows:auto minmax(0,1fr) auto auto;
+      grid-template-areas:"power scope scope side" "mode scope scope side" "tools scope scope side" "tools deck audio side";}
+    .app.conslim::before{grid-row:1 / 5;}
+    .app.conslim.sidehide{grid-template-columns:var(--railw) minmax(0,1fr) auto 0;}
+    .app.conslim .tb-audio{flex-direction:row; align-items:center; gap:10px; padding:6px 10px; margin-bottom:10px; align-self:end;}
+    /* (the key as wide as its longer word, "Unmute", so the word fits and the key doesn't change size when pressed; the
+       box as wide as the key and a fader that can still be moved) */
+    .app.conslim .tb-audio{width:auto;}
+    .app.conslim .tb-audio #muteBtn{width:auto; min-width:84px; height:32px; padding:0 10px; white-space:nowrap;}
+    .app.conslim .tb-vol{flex:0 0 auto; min-width:0;} .app.conslim .tb-vol input{width:88px; min-width:0;}
+    .app.conslim .tb-vol > span, .app.conslim .tb-vol output{display:none;}
+  }
 </style>
 </head>
 <body>
@@ -1278,6 +1364,7 @@
       </div>
         </div>
       </div>
+      <button type="button" class="contab" id="conBtn" aria-pressed="false">Slim ▾</button>
       <div class="dialstrip" id="dialStrip" tabindex="0" role="slider" aria-label="Tuning dial: drag sideways to tune, click a mark to go there, arrow keys step" title="Drag sideways to tune, click a mark to go there, scroll to step"><canvas id="dialCanvas"></canvas></div>
     </section>
     <div class="tb-mode">
@@ -1285,6 +1372,7 @@
       <div class="tb-moderow2">
         <span class="modewrap"><button class="badge on modebtn" id="modeBadge" aria-haspopup="menu" aria-expanded="false" title="Change mode">WBFM</button>
           <div class="modemenu" id="modeMenu" role="menu" hidden></div></span>
+        <button class="bwbadge dxkey" id="dxBtn" aria-pressed="false" hidden title="DX: get the most from a weak station">DX</button>
         <button class="bwbadge stepbadge" id="stepBadge" title="Tuning step. Click for the next step.">±5k</button>
         <button class="bwbadge" id="bwBadge" title="Filter width. Click to change.">6k</button>
         <div class="modebar stereobar" id="stereoBar" role="group" aria-label="FM stereo" hidden></div>
@@ -1447,7 +1535,7 @@
         <div class="drmline" id="dabSound"></div>
       </div>
 <div id="jlPanel" class="jlpanel" hidden role="dialog" aria-label="Journaline news pages">
-  <div class="jlhead"><button class="cwbtn" id="jlBack" title="Back to the previous page">‹ Back</button><span id="jlTitle"></span><button class="cwbtn" id="jlClose" title="Close (Esc)">✕</button></div>
+  <div class="jlhead"><button class="cwbtn" id="jlBack" title="Back to the previous page">‹ Back</button><div class="jlttl"><span id="jlKicker"></span><span id="jlTitle"></span></div><button class="cwbtn" id="jlClose" title="Close (Esc)">✕</button></div>
   <div class="jlbody" id="jlBody"></div>
   <div class="jlinfo" id="jlInfo"></div>
 </div>
@@ -1611,7 +1699,7 @@
         <button data-band="FM" title="87.5–108 MHz">FM<small>87.5–108</small></button>
         <button data-band="SW" data-view="dab" id="dabTab" title="DAB digital radio, VHF Band III (174–240 MHz): its channels, 5A to 13F">DAB<small>174–240</small></button>
         <button data-band="MW" title="Whole MW band, 522–1710 kHz">MW<small>522–1710</small></button>
-        <button data-band="LW" title="Long wave, 100–500 kHz: broadcasters (148.5–283.5 kHz), navigation beacons, the 136 and 472 kHz ham bands, NAVTEX on 490 and 518 kHz">LW<small>100–500</small></button>
+        <button data-band="LW" title="Long wave, 10–500 kHz: the VLF and LF stations (SAQ, the navy transmitters, the time signals DCF77, MSF, WWVB and JJY), broadcasters (148.5–283.5 kHz), navigation beacons, the 136 and 472 kHz ham bands, NAVTEX on 490 and 518 kHz">LW<small>10–500</small></button>
         <button data-band="SW" data-view="sw" title="Free tuning 1.7–30 MHz, and the shortwave broadcast, ham and mystery bands">SW<small>1.7–30</small></button>
       </div>
       <!-- (from 3.2) two rows: broadcast listening above; the radio services (ham, weather radio, airband) below -->
@@ -1674,6 +1762,9 @@
           </div></div>
         <div class="nrow"><span class="nlab" title="Blanks short, sharp interference (electric fences, motors, switching power supplies) before it becomes crackle.">Blanker</span>
           <div class="seg seg1"><button id="nbBtn" aria-pressed="false" title="Noise blanker: click to switch on or off (green = on)">Clicks, pops, buzz</button></div></div>
+        <div class="field" id="agcField" hidden>AGC speed
+          <div class="seg seg3" id="agcSeg"><button data-agc="slow" title="Slow: holds the gain about a second after a loud moment, then recovers gently (the usual setting for SSB voice)">Slow</button><button data-agc="medium" title="Medium: holds half a second, recovers in about a second">Medium</button><button data-agc="fast" title="Fast: follows quickly (CW, and fast-changing signals); can 'pump' on voice">Fast</button></div>
+          <small>How quickly the volume recovers after a loud moment, in SSB and CW.</small></div>
         <div class="nrow"><span class="nlab" title="Finds steady whistles (a nearby carrier, a heterodyne) and removes each with a very narrow notch, within about a second. For speech in AM and SSB; it may also remove long held musical notes.">Notch</span>
           <div class="seg seg1"><button id="anfBtn" aria-pressed="false" title="Auto notch: click to switch on or off (green = on)">Whistles</button></div>
           <div class="seg seg1"><button id="whineBtn" title="Smart notch: find a steady whine and notch it now (adjust it with the strip below)">Whine</button></div></div>
@@ -1681,9 +1772,6 @@
           <div class="snbar"><button id="snFindBtn" title="Find a steady whine in the audio and notch it (mains hum is left to the Hum filter)">Find whine</button><button id="snClearBtn" title="Remove all smart notches">Clear</button></div>
           <canvas id="snCanvas" width="600" height="96" title="The audio you're hearing, from 0 Hz. Click to drop a notch in (it snaps to a clear whine nearby); each notch is a line: drag it to move it, scroll over it to nudge it, right-click it to remove it. Up to 3."></canvas>
           <small>Finds a steady whine and notches it at once. If it isn't quite gone, drag the line until it disappears.</small></div>
-        <div class="field" id="agcField" hidden>AGC speed
-          <div class="seg seg3" id="agcSeg"><button data-agc="slow" title="Slow: holds the gain about a second after a loud moment, then recovers gently (the usual setting for SSB voice)">Slow</button><button data-agc="medium" title="Medium: holds half a second, recovers in about a second">Medium</button><button data-agc="fast" title="Fast: follows quickly (CW, and fast-changing signals); can 'pump' on voice">Fast</button></div>
-          <small>How quickly the volume recovers after a loud moment, in SSB and CW.</small></div>
         <label class="field ssbshift" id="ssbShiftField" hidden>SSB passband shift <output id="ssbShiftOut">0 Hz</output>
           <input type="range" id="ssbShiftSlider" min="-300" max="600" step="50" value="0">
           <small>Slides the SSB filter up or down without changing the pitch: up to cut rumble or a station just below, down to cut one just above. The filter width is the filter key in the rail, under the mode keys.</small></label>
@@ -1918,7 +2006,7 @@
       Keys: ← → step, Shift + ← → seek, M mute. Seek stops on the first channel whose S/N is above the squelch level. With squelch fully open, it stops at 10 dB S/N.
       MW and the SW metre bands are shown whole: the stick parks on the middle of the band and tuning moves only the demodulator.
       Fully self-contained: runs offline, no internet needed. Try index.html?demo for simulated stations without a stick.
-      An RTL-SDR stick needs Chrome, Edge or Opera (WebUSB); SDRconnect works in any browser. For MW and SW, use a long wire or HF antenna.
+      An RTL-SDR stick needs Chrome, Edge or Opera (WebUSB); SDRconnect, and a stick on another computer through rtl_tcp, work in any browser. For MW and SW, use a long wire or HF antenna.
     </p>
   </aside>
 </div>
@@ -1972,6 +2060,20 @@
     <div class="updrow"><a class="cwbtn" id="bugBtn" href="https://github.com/diddy-boy/OFFgrid-SDR/issues/new" target="_blank" rel="noopener">Report a problem</a>
       <span>Opens a new issue on GitHub (a free GitHub account is needed). Nothing is sent from here: say what happened, and attach a diagnostics file only if you want to.</span></div>
     <div class="updlink">Project page: <a href="https://github.com/diddy-boy/OFFgrid-SDR" target="_blank" rel="noopener">github.com/diddy-boy/OFFgrid-SDR</a> (new versions, the README and the offline guide)</div>
+    <h3>New in 3.3</h3>
+    <ul>
+      <li><b>The self-test runs from the factory settings</b> on every computer, so its results compare: your own saved settings are neither used nor changed (it had cleared the saved DRM pictures and DAB logos).</li>
+      <li><b>AGC speed in AM and SAM</b> (Audio &amp; gain), kept apart from SSB's: how quickly the volume follows a station through fading. <b>Fast</b> (0.1 s) keeps it even through quick fades; <b>Slow</b> (2 s) lets a deep fade dip, rather than bringing the noise up; <b>Medium</b> (0.5 s) is as before.</li>
+      <li><b>RDS on weak stations:</b> the station's identity code (<b>PI</b>) is shown first, large, where the name goes, until the name arrives: on a weak station it comes within a second, the name can take half a minute, and FM DXers identify stations by it. <b>Fixed:</b> on a weak station, letters of the name (or the RadioText) could land in the wrong place ("OFFGRIFG" for "OFFGRID"), when a damaged block was repaired wrongly in the bits that say which part of the name it carries.</li>
+      <li><b>DX: getting the most from a weak station</b> (FM, LW, MW and SW). A <b>DX</b> key in the rail, under the step (or press <b>X</b>), does what DX radios' chips do, all the time, by how strong the station is, so a strong station is left exactly as it is. <b>On FM:</b> the treble is cut as the signal falls (FM's noise is mostly hiss, so this takes most of it), mono comes sooner (stereo costs a lot of signal), and the filter narrows to 120 or 100 kHz when a strong station 100–175 kHz away reaches in. The volume stays the same. <b>On LW, MW and SW</b> (AM and SAM): the filter narrows as the station weakens, or when a neighbour 5–12 kHz away splashes in (never wider than your own width); in SAM with both sidebands, if a neighbour's splash fills one side, it takes the other. It judges a station by its own centre, not by the meter, whose window can take in a strong neighbour. Hover over the key for what it's doing right now. Measured on the demo's new faint stations (each a 1 kHz tone, under <b>FM</b> and <b>Medium wave: DX at night</b>): a station 100 kHz from a strong one 7–8 dB clearer on FM, and 2–5 dB on medium wave. Your own filter, sideband and stereo settings aren't changed: switch DX off and they're as you left them.</li>
+      <li><b>rtl_tcp: an RTL-SDR stick on another computer.</b> A stick plugged into another computer on your network (a Raspberry Pi in the shed, say) can be used as if it were plugged in here, through <b>rtl_tcp</b>, the stick's own network server. Choose <b>rtl_tcp</b> in Settings → Device and enter that computer's address. A web page can't talk to rtl_tcp directly, so <b>websockify</b> runs beside it and passes its data through unchanged: the commands to run are shown there. <b>Test</b> says which stick it found and whether your network keeps up, or, if it can't connect, what's wrong: the computer not answering, websockify not running, rtl_tcp not running behind it or busy with another program, or rtl_tcp's own port typed instead of websockify's. The stick keeps its own gain for each band, and the address (with the last five that worked) is kept and goes into backups. An RTL-SDR Blog V4 tunes HF through its own upconverter, with the RTL-SDR Blog driver's rtl_tcp; other sticks use direct sampling, as on USB. The <b>TCP</b> badge under the frequency shows the connection (hover for the speed), and a dropped connection is tried again every few seconds. Panorama needs the stick on USB. (Thanks to Ghaz75 for asking.)</li>
+      <li><b>Down to 10 kHz.</b> Frequencies from 10 kHz can be typed (it was 100 kHz), and the LW tab now covers 10–500 kHz, for the VLF and LF stations: Grimeton's <b>SAQ</b> on 17.2 kHz (on Christmas Eve and Alexanderson Day), the navy transmitters around 16–27 kHz, and the time signals <b>DCF77</b> (77.5 kHz), <b>MSF</b>, <b>WWVB</b> and <b>JJY</b> (60 kHz) and others, named on the spectrum. How much you hear down there depends on the stick and its input: an ordinary stick hears little below about 100 kHz. The demo has SAQ on 17.2 kHz, in Morse (thanks to jmparatte for asking).</li>
+      <li><b>Fixed: back to a ham band, the mode came back as the band's usual one.</b> FT8 on 20 m, then FM, then the Ham tab, and it was USB on 14.074 MHz. Now each ham band (and airband section) comes back in the mode you were using there. Also fixed: tuning out of a ham band's range by clicking the spectrum (40 m to 14.074 MHz, say) left the 40 m key lit, so the tab went back to 40 m.</li>
+      <li><b>A slim console.</b> The <b>Slim ▾</b> tab on the top edge of the console folds it to one line, so the spectrum and waterfall get its height: about 120 px more on a laptop. Still shown: the frequency, the band, the clock, the lit lamps, the meter's bar and reading, OVL, S/N, the status line, Mute and the volume. Left out: the tuning dial (tune on the spectrum, with the keys or the wheel, or type a frequency), the meter's scale, the band's range and the CPU and frame rates. <b>Full ▴</b> brings them back. Your choice is kept, like the side panel's (<b>Panel</b>): hide both for the biggest waterfall.</li>
+      <li><b>Two new keyboard shortcuts:</b> <b>C</b> switches the console between full and slim, and <b>P</b> hides or shows the side panel. (Typing a number anywhere still starts a frequency, as before.)</li>
+      <li><b>The Journaline news reader, easier to read:</b> the station's name and the page's title at the top, menus as rows with an arrow, text in a comfortable column, and lists as a table with headings, in your theme's colour. With the side panel hidden it opens beside the DRM box on the waterfall, not on top of it.</li>
+          <li><b>Also fixed:</b> the <b>AGC speed</b> keys moved above Notch and Whine; the <b>Whine</b> key shows what it found (or "None found") on the key itself; a notch can be placed at the far right of the notch strip; slow Morse (SAQ's 12 words a minute) no longer splits each letter in pieces ("V" printed as "EEET"); a DRM+ station no longer shows a short-wave DRM station's settings for a moment; and long wave's step below 148 kHz is 100 Hz without changing your saved step.</li>
+    </ul>
     <h3>New in 3.2</h3>
     <ul>
       <li><b>The data lists.</b> Every decoder's list now works the same way: click a column's heading to sort by it (again to reverse), and click a row to open it in place and see everything about it. Distances are in km or miles: Settings → Location → Distances (Automatic: miles in the UK and USA, and °F in the USA). Most lists have a search box and Save CSV. They're easier to read, as the weather radio's alerts are: the name in each row bright and bold, the figures quieter, the kind of station, ship or message in its own colour (APRS: moving amber, weather blue, messages green; AIS: by type of vessel; NAVTEX: warnings amber or red, forecasts blue; DSC: distress red, urgency amber, safety yellow), and a thin line between rows.
@@ -2316,7 +2418,7 @@
         Buy the Nooelec: <a href="https://www.amazon.co.uk/Nooelec-NESDR-SMArt-SDR-R820T2-Based/dp/B01HA642SW" target="_blank" rel="noopener">Amazon UK</a> · <a href="https://www.amazon.com/Nooelec-RTL-SDR-SDR-100kHz-1-75GHz-Enclosure/dp/B01HA642SW" target="_blank" rel="noopener">Amazon US</a>.</li>
       <li><b>Antennas</b> tested with OFFgrid-SDR: the <b>AURSINC GA800</b> active loop shortwave antenna (<a href="https://www.amazon.co.uk/GA800-AURSINC-Shortwave-10KHz-159MHz-Receiving/dp/B0DLW9MZS1" target="_blank" rel="noopener">Amazon UK</a> · <a href="https://www.amazon.com/Shortwave-Antenna-10KHz-159MHz-Portable-Receiving/dp/B0CFPWGCVJ/?th=1" target="_blank" rel="noopener">Amazon US</a>), and the <b>YouLoop</b> passive magnetic loop, which folds up small for travel (<a href="https://www.amazon.co.uk/Giilayky-YouLoop-Magnetic-Antenna-Portable-As-shown/dp/B0DDB894LR" target="_blank" rel="noopener">Amazon UK</a> · <a href="https://www.amazon.com/GOOZEEZOO-Portable-Broadband-10KHz-30MHz-Receiving/dp/B0BR3SJLTG" target="_blank" rel="noopener">Amazon US</a>).</li>
       <li><b>Zoom</b> (under Seek and Step, or the + and − keys): Zoom + narrows the waterfall around the tuned signal, down to a few kHz across, with the detail to match, handy for SSB and CW. Default goes back to the full view.</li>
-      <li><b>Any frequency</b> the stick can reach (100 kHz to 1766 MHz) can be typed into the frequency display. Add k or M to be explicit, e.g. 198k or 1090M; a plain number below 500 is MHz, 500 and above is kHz. Frequencies outside the bands open in <b>General coverage</b>, with a moving window and all modes (AM, SAM, USB, LSB, CW, NFM, WFM).</li>
+      <li><b>Any frequency</b> the stick can reach (10 kHz to 1766 MHz; below about 100 kHz how well depends on the stick and its input) can be typed into the frequency display. Add k or M to be explicit, e.g. 198k or 1090M; a plain number below 500 is MHz, 500 and above is kHz. Frequencies outside the bands open in <b>General coverage</b>, with a moving window and all modes (AM, SAM, USB, LSB, CW, NFM, WFM).</li>
       <li><b>Panorama</b> (next to the zoom keys, pushed in and lit while on) sweeps the stick to show up to 10 MHz at once: <b>Around me</b> (centred where you're tuned, 2–10 MHz wide) or the HF slices <b>0.5–10</b>, <b>10–20</b> and <b>20–28.8 MHz</b>. The audio pauses while it sweeps. Click a signal to tune to it and listen, or click Panorama again to go back to where you were. Short bursts can be missed, since it looks at one slice at a time.</li>
       <li><b>Replay</b> (Receiver settings → Waterfall buffer: Off, 15, 30 or 60 s): keeps the last few seconds of the signal in memory. Press <b>⏸</b> (top left of the waterfall) to freeze it, draw a box around a signal, and a popout shows it in detail with <b>Play</b> (loops it), <b>Save MP3</b> and <b>Cancel</b>. The replay window has its own mode, filter, SSB shift and noise filters, and in CW it decodes the Morse in just that section. Click in its picture to retune it; to loop just part of it press <b>A/B</b> and click the start and end (A/B again clears the loop); <b>Save</b> writes the audio (MP3) and the raw signal around the box (IQ WAV, for other SDR software). Space plays or pauses, Esc cancels; <b>▶ Live</b> goes back to listening. Time marks down the left show how far back each row is; the dimmed part is older than the buffer, and dashed lines mark retunes (a box can't cross one). While paused, the <b>mouse wheel</b> over the waterfall scrolls back through the whole buffer (time marks move with it), and <b>⇕ Whole buffer</b> squeezes all of it onto the screen; draw a box anywhere in it. An FM replay shows its own RDS (station name and RadioText). On phones and low-memory computers the longer buffers are greyed out, so the browser can't run short of memory.</li>
       <li><b>CW tuning help:</b> in CW, clicking near a signal on the waterfall tunes exactly onto it (the nearest carrier within ±400 Hz), so it sits on the tone. <b>Z</b>, or the Zero-beat button in the CW box, does the same for a signal within ±500 Hz of where you are.</li>
@@ -2343,7 +2445,7 @@
       <li><b>RDS status:</b> on FM the RDS box is always shown, with a line saying <i>searching</i>, <i>no data</i> (often a signal too weak for RDS, even if the audio is fine) or <i>locked</i> with the share of RDS data received cleanly.</li>
       <li><b>Frequency calibration</b> (Receiver settings): pick a time station (RWM, WWV, CHU…) and press Calibrate. It tunes there, measures the carrier to a fraction of a hertz and sets the frequency correction (ppm). Best after the stick has warmed up for 10–15 minutes.</li>
       <li><b>Low-power mode</b> (top of Receiver settings): for older or slower computers. It halves the samples the stick sends and draws the display half as often; an <b>LP</b> light shows while it's on. If the computer struggles (audio gaps, a very slow display, or high CPU for half a minute) OFFgrid-SDR suggests it; it never switches it on by itself.</li>
-      <li><b>AGC speed</b> (Audio &amp; gain, in SSB and CW): how quickly the volume recovers after a loud moment. Slow suits SSB voice; Fast suits CW and fast-changing signals.</li>
+      <li><b>AGC speed</b> (Audio &amp; gain): in SSB and CW, how quickly the volume recovers after a loud moment (Slow suits SSB voice; Fast suits CW and fast-changing signals). In AM and SAM, set apart, how quickly the volume follows the station through fading: Fast keeps it even through quick fades, Slow lets a deep fade dip rather than bringing the noise up.</li>
       <li><b>Peak · Avg · Alerts</b> (above the spectrum): <b>Peak</b> holds a faint line at the strongest level each frequency has reached recently; <b>Avg</b> smooths the spectrum so weak steady signals stand out; <b>Alerts</b> flashes a ring where a signal appears on a frequency that has been empty for two minutes (fading stations don't count). Each is off by default and pauses in Low-power mode.</li>
       <li><b>Labels</b>: right-click on the spectrum or waterfall to add a label at that frequency (e.g. "Local repeater"); right-click an existing one to edit or remove it. Labels show on the spectrum and under the frequency, and are saved in settings backups.</li>
       <li><b>Logbook</b> (side panel): date and time (UTC), frequency, mode, signal (average and peak S/N), station and notes. Stations you stay on for 30 s with a signal, and decoder results (NAVTEX, DSC, SSTV, fax), are logged by themselves; <b>Log now</b> adds one any time. The station is filled in where OFFgrid-SDR knows it (your labels, RDS, the built-in lists, decoders, callsigns heard in CW, RTTY or PSK31). Click Station or Notes to edit; ✕ deletes. Export CSV saves it for a spreadsheet; Save to a file keeps one file up to date (Chrome and Edge on a computer); or tick "Automatically create a CSV log file".</li>
@@ -2410,6 +2512,20 @@
     Full licence texts are in the <code>LICENSE</code> file and the <code>licenses</code> folder of the download.</p>
   </div>
 </dialog>
+<script>
+// (from 3.3) the self-test (index.html?demo&selftest) always runs from the factory settings: the page is given a storage of its
+// own, empty and kept in memory, in place of this browser's. The computer's saved settings (gains, noise filters, the FM plan,
+// DX...) changed what the checks measured, so one computer failed where another passed; and nothing the run does reaches
+// them (it had cleared the saved DRM pictures and DAB logos). Gone when the page closes
+(() => {
+  const q = new URLSearchParams(location.search); if (!q.has("demo") || !q.has("selftest")) return;
+  const m = new Map(), store = {
+    getItem: k => (m.has(String(k)) ? m.get(String(k)) : null), setItem: (k, v) => { m.set(String(k), String(v)); },
+    removeItem: k => { m.delete(String(k)); }, clear: () => m.clear(), key: i => [...m.keys()][i] ?? null, get length() { return m.size; } };
+  const view = new Proxy(store, { ownKeys: () => [...m.keys()], getOwnPropertyDescriptor: (t, k) => m.has(k) ? { value: m.get(k), enumerable: true, configurable: true } : undefined });
+  try { Object.defineProperty(window, "localStorage", { value: view, configurable: true }); window.__selftestStorage = true; } catch { }
+})();
+</script>
 <script>
 /* ---- LAME MP3 encoder (separate component) ----
    lamejs, a JavaScript port of LAME (https://lame.sourceforge.io), via @breezystack/lamejs
@@ -5293,8 +5409,8 @@ function defineSam(L) {
       //  Monitor's speakers set it from the signal's own level when they start)
       //  start, and the app wraps its demodulate() to do that on a retune: so it's an envelope detector with the library's
       //  own shape, demodulate(I, Q, out))
-      const alpha = L.decay(outRate, 0.5);
-      this.demodulator = { carrierAmplitude: 0, demodulate(I, Q, out) { let ca = this.carrierAmplitude;
+      // (from 3.3: its time constant, 0.5 s, is the AGC speed's Medium; Fast and Slow set alpha (agcSpeedApply))
+      this.demodulator = { carrierAmplitude: 0, alpha: L.decay(outRate, 0.5), demodulate(I, Q, out) { let ca = this.carrierAmplitude; const alpha = this.alpha;
         for (let i = 0; i < out.length; i++) { const f = Math.hypot(I[i], Q[i]); ca += alpha * (f - ca); out[i] = ca === 0 ? 0 : f / ca - 1; }
         this.carrierAmplitude = ca; } };
       this.rPool = new L.Float32Pool(2); this.cq = new Cquam(outRate);
@@ -5364,6 +5480,9 @@ class RdsDecoder {
     this.psPend = Array(8).fill(null); this.rtPend = Array(64).fill(null); this.cleanB = new Set();
     this.expect = 0; this.prevRaw = 0; this.fixed = 0;
   }
+  // (from 3.3: building a weak station's name from several damaged copies, voting bit by bit, was tried and taken out: on
+  //  the demo's stations at the edge of RDS it came into play once in 18 tries, and the name took as long either way. A
+  //  weak station's RDS fails by losing step with the bits, rather than by bits flipped in blocks otherwise whole)
   setRate(rate) {
     // decimate by 16 with the moving averages (their nulls land on every alias band), then a short FIR
     this.rate = rate; this.M = 16; this.r2 = rate / this.M;
@@ -5460,7 +5579,7 @@ class RdsDecoder {
       const offs = this.expect === 2 ? [RDS_OFFSET_WORDS[2], RDS_OFFSET_CP] : [RDS_OFFSET_WORDS[this.expect]];
       for (const ow of offs) {
         const e = RDS_FIX.get(rdsSyn(word ^ ow));
-        if (e !== undefined) { word ^= e; good = true; this.fixed++; repaired = true; break; }
+        if (e !== undefined) { word ^= e; good = true; this.fixed++; repaired = true; (this.fixPat ||= [0, 0, 0, 0])[this.expect] = e; break; }
       }
     }
     this.blk[this.expect] = word >>> 10; this.ok[this.expect] = good; this.rep[this.expect] = repaired;
@@ -5492,11 +5611,17 @@ class RdsDecoder {
     if (type === 0) {
       I.ta = !!((Bw >> 4) & 1);
       if (ver === 0 && okC && !rC && !rB) this.afPair(C >> 8, C & 255);
-      if (okD) { const seg = Bw & 3, clean = !rD && !rB;
+      // (from 3.3: not from a block B whose repair changed its last 2 bits, which say which part of the name the group
+      //  carries: the "seen clean recently" test above doesn't cover them (it checks the type, TP and PTY), so such a repair
+      //  could put a part in another's place, and, seen twice, show it: "OFFGRIFG" was read on a weak demo station. A repair
+      //  elsewhere in B leaves the part number as sent)
+      const segFixed = rB && (((this.fixPat?.[1] ?? 0) >>> 10) & 3) !== 0;
+      if (okD && !segFixed) { const seg = Bw & 3, clean = !rD && !rB;
         const a1 = setc(I.ps, this.psPend, seg * 2, D >> 8, clean), a2 = setc(I.ps, this.psPend, seg * 2 + 1, D & 255, clean);
         if (a1 && a2) I.psMask |= 1 << seg; }
     } else if (type === 2) {
       const ab = (Bw >> 4) & 1, seg = Bw & 15;
+      if (rB && (((this.fixPat?.[1] ?? 0) >>> 10) & 31) !== 0) return;      // (from 3.3: as for the name: a repair that changed the part number or the A/B flag isn't trusted for the text)
       // the A/B flag says "new text": only act on it from a clean block B
       if (I.rtAB !== null && ab !== I.rtAB) { if (rB) return; I.rt.fill(" "); I.rtMask = 0; I.rtLen = 64; this.rtPend.fill(null); }
       I.rtAB = ab;
@@ -7710,7 +7835,7 @@ function drmPlusDemoSignal(opt = {}) {
 }
 const drm = { front: new DrmFront(), frontE: new DrmFront(192000, 56000, 1000000), e: false, re: new Float32Array(48000 * 6), im: new Float32Array(48000 * 6), w: 0, n: 0, worker: null, busy: false, lastSent: 0, result: null, freq: null, shownKey: "", failed: false, history: [],
   q: [], qn: 0, playing: false, pos: 0, prate: 48000, under: 0, audioGood: 0, audioBad: 0 };
-function drmReset() { drm.w = 0; drm.n = 0; drm.result = null; drm.history = []; drm.shownKey = ""; drm.freq = curFreq(); drm.q = []; drm.qn = 0; drm.playing = false; drm.pos = 0; drm.lastGood = null; drm.under = 0;
+function drmReset() { drm.epoch = (drm.epoch || 0) + 1; drm.w = 0; drm.n = 0; drm.result = null; drm.history = []; drm.shownKey = ""; drm.freq = curFreq(); drm.q = []; drm.qn = 0; drm.playing = false; drm.pos = 0; drm.lastGood = null; drm.under = 0;
   drm.svcKey = ""; drm.svcAsked = false; drm.svcPending = null; const dl = document.getElementById("drmList"); if (dl) { dl.hidden = true; dl.replaceChildren(); }
   if (drm.worker) drm.worker.postMessage({ drmReset: true }); }      // (from 3.0: its services, and the one chosen, forgotten)
 // (from 3.0) a decoder's worker that fails while running is started again. An error in a worker (an odd signal tripping
@@ -7754,7 +7879,7 @@ function drmFeed(b) {
         const w = drmWorker(); if (!w) return;
         const n = 192000 * 2.4, re = new Float32Array(n), im = new Float32Array(n);
         for (let j = 0; j < n; j++) { const q = (drm.w - n + j + L) % L; re[j] = drm.re[q]; im[j] = drm.im[q]; }
-        drm.busy = true; drm.lastSent = now; drm.sentFreq = curFreq(); w.postMessage({ re, im, t0: drm.n - n, e: true }, [re.buffer, im.buffer]); }
+        drm.busy = true; drm.lastSent = now; drm.sentFreq = curFreq(); drm.sentEpoch = drm.epoch; w.postMessage({ re, im, t0: drm.n - n, e: true }, [re.buffer, im.buffer]); }
       return; }
     // every 1.2 s (a superframe), the last 6 s to the worker (3.6 s at first, for a quick name). Each window is read from
     // scratch, so fades and retunes recover by themselves; the multiplex frames are numbered by their place in the
@@ -7764,7 +7889,7 @@ function drmFeed(b) {
       const w = drmWorker(); if (!w) return;
       const n = Math.min(drm.n, L), re = new Float32Array(n), im = new Float32Array(n);
       for (let j = 0; j < n; j++) { const q = (drm.w - n + j + L) % L; re[j] = drm.re[q]; im[j] = drm.im[q]; }
-      drm.busy = true; drm.lastSent = now; drm.sentFreq = curFreq(); w.postMessage({ re, im, t0: drm.n - n }, [re.buffer, im.buffer]);
+      drm.busy = true; drm.lastSent = now; drm.sentFreq = curFreq(); drm.sentEpoch = drm.epoch; w.postMessage({ re, im, t0: drm.n - n }, [re.buffer, im.buffer]);
     }
   } catch (e) { drm.failed = true; console.warn("DRM stopped:", e); diagEv("decoder stopped", { decoder: "DRM", error: String(e && e.message || e).slice(0, 160) }); }
 }
@@ -7933,6 +8058,8 @@ function drmAutoCheck(r) {
 function jlRender() {
   const P = el.jlPanel; if (P.hidden) return; const st = drm.jlStack || [0], id = st[st.length - 1], o = drm.jl && drm.jl.get(id);
   el.jlBack.disabled = st.length < 2; el.jlTitle.textContent = o ? o.title : "Journaline"; const B = el.jlBody; B.textContent = "";
+  { const k = document.getElementById("jlKicker"); if (k) k.textContent = `${drm.jlFor || "News"}${st.length > 1 ? " · news" : " · news pages"}`; }
+  B.scrollTop = 0;
   const rich = (parent, txt) => { for (const part of String(txt).split(/\u2063\*|\*\u2063/).map((t, i) => [t, i % 2 === 1])) { if (!part[0]) continue; const sp = document.createElement(part[1] ? "b" : "span"); sp.textContent = part[0]; parent.append(sp); } };
   if (!o) { const p = document.createElement("p"); p.textContent = "This page hasn't been received yet: the station sends its pages in turn, so it should arrive shortly."; B.append(p); }
   else if (o.type === "menu") for (const it of o.items) { const b = document.createElement("button"); b.type = "button"; const have = drm.jl.has(it.link); b.className = "jlitem" + (have ? "" : " dim");
@@ -7982,7 +8109,23 @@ function drmSvcList(r, force) {
   box.hidden = false;
 }
 function drmNewsBtn() { const n = drm.jl ? drm.jl.size : 0; el.drmNews.hidden = !n; el.drmNews.textContent = n ? `News (${n})` : "News"; }
-function jlOpen() { drm.jlStack = [drm.jl && drm.jl.has(0) ? 0 : (drm.jl ? [...drm.jl.keys()][0] : 0)]; el.jlPanel.hidden = false; jlRender(); }
+function jlOpen() { drm.jlStack = [drm.jl && drm.jl.has(0) ? 0 : (drm.jl ? [...drm.jl.keys()][0] : 0)]; el.jlPanel.hidden = false; jlRender(); jlPlace(); }
+// (from 3.3) where the reader opens: in the middle of the window, as before; but with the side panel hidden, beside the DRM
+//  box on the waterfall, to its right, so the two don't overlap (there's the room then). Placed again when the side panel or
+//  the console is switched, or the window changes size. Not on phones and upright tablets, where it stays in the middle
+function jlPlace() {
+  const P = el.jlPanel; if (!P || P.hidden) return;
+  const reset = () => { P.classList.remove("beside"); for (const k of ["left", "bottom", "width", "maxHeight"]) P.style[k] = ""; };
+  const box = document.getElementById("drmBox"), scope = document.querySelector(".scope");
+  if (!state.sideHidden || !box || box.hidden || !box.offsetParent || !scope || !document.querySelector(".app").classList.contains("sidehide")) return reset();
+  const b = box.getBoundingClientRect(), sc = scope.getBoundingClientRect(), left = b.right + 18, right = sc.right - 22, w = Math.min(680, right - left);
+  if (w < 420) return reset();                     // (too narrow beside it: the middle, as before)
+  P.classList.add("beside");
+  P.style.left = `${Math.round(left + Math.max(0, (right - left - w) / 2))}px`; P.style.width = `${Math.round(w)}px`;
+  P.style.bottom = `${Math.round(innerHeight - b.bottom)}px`; P.style.maxHeight = `${Math.round(Math.max(260, b.bottom - sc.top - 14))}px`;
+}
+addEventListener("resize", () => jlPlace());
+setTimeout(() => { const b = document.getElementById("drmBox"); if (b && window.ResizeObserver) new ResizeObserver(() => jlPlace()).observe(b); }, 0);   // (the DRM box grows: its service keys, its text)
 // (wired once the page has set up its elements: this code comes before that in the file)
 setTimeout(() => {
   el.jlClose.onclick = () => { el.jlPanel.hidden = true; }; el.jlBack.onclick = () => { if ((drm.jlStack || []).length > 1) { drm.jlStack.pop(); jlRender(); } };
@@ -7996,6 +8139,9 @@ function drmGot(msg) {
   const r = msg.r || msg;
   perf.work += r.workMs || 0; perfAdd("DRM decoder (background)", r.workMs || 0); if (r.wasmMB) drm.wasmMB = r.wasmMB;      // (the worker's share, for the CPU figure)
   drm.busy = false; if (drm.sentFreq !== curFreq()) return;           // (tuned away meanwhile)
+  // (from 3.3: also dropped, a reply to samples sent before the last reset, or of the other kind (DRM+ while on short wave, or
+  //  the reverse): a Mac's full self-test once showed short wave's "Mode B, 10 kHz, 64-QAM" on the DRM+ station at 105.3 MHz)
+  if (drm.sentEpoch !== drm.epoch || (r.mode && (r.mode === "E") !== !!drm.e)) return;
   drmAutoCheck(r);
   // the sound: queued as stereo pairs at its own rate; it starts once 1.2 s is waiting (the windows come every 1.2 s)
   if (msg.pcm && msg.pcm.length) { drm.q.push(msg.pcm); drm.qn += msg.pcm.length / 2; drm.prate = msg.rate || 48000; if (!drm.playing && drm.qn >= drm.prate * 1.2) drm.playing = true; }
@@ -8861,6 +9007,9 @@ class CwDecoder {
     const u = this.sdot || this.dot;
     if (d < 2 * u) this.sdot = u + (d - u) * 0.2;                       // a within-letter gap: refine the unit
     else if (d < 5 * u) this.sdot = u + (d / 3 - u) * 0.1;
+    // (from 3.3: the gap unit stays within 0.7-1.4 dots: let it drift low and the gaps inside a letter read as letter gaps,
+    //  splitting each letter (V "...-" printed as "EEET"), and nothing then pulls it back, as only short gaps refine it)
+    this.sdot = Math.max(0.7 * this.dot, Math.min(1.4 * this.dot, this.sdot));
     if (d > 2 * u) this.emit();
     if (d > 5 * u && !this.wordSpaced) { this.put(" "); this.wordSpaced = true; }
   }
@@ -8875,7 +9024,7 @@ class CwDecoder {
       for (const v of g) { if (Math.abs(v - c1) <= Math.abs(v - c2)) { s1 += v; n1++; } else { s2 += v; n2++; } }
       if (n1) c1 = s1 / n1; if (n2) c2 = s2 / n2; }
     const u = c2 - c1 > Math.log(1.8) ? (Math.exp(c1) + Math.exp(c2) / 3) / 2 : Math.exp(c1);
-    return Math.max(this.dot * 0.5, Math.min(this.dot * 1.5, u));
+    return Math.max(this.dot * 0.7, Math.min(this.dot * 1.4, u));
   }
   // Speed: split recent marks into two groups (2-means on log length): dots and dashes,
   // nominally 1:3. The dot/dash threshold sits between the groups, so sloppy timing still sorts.
@@ -8942,6 +9091,9 @@ const DEMO_TOUR = [
   { group: "FM", f: 99.3e6,  mode: "WBFM", label: "99.3 MHz",  what: "The same station from a distant transmitter: weak, so stereo flickers and RDS comes and goes. Try Mono." },
   { group: "FM", f: 100.0e6, mode: "WBFM", label: "100.0 MHz", what: "Mono talk station with RDS (programme type News)." },
   { group: "FM", f: 101.1e6, mode: "WBFM", label: "101.1 MHz", what: "Classical music in stereo, with RDS." },
+  { group: "FM", f: 100.1e6, mode: "WBFM", label: "100.1 MHz DX", what: "A faint station (a 1 kHz test tone) just 100 kHz from the strong 100.0: press DX (or X) and hear the hiss and the neighbour drop away." },
+  { group: "MW", f: 1098e3, mode: "SAM", label: "1098 kHz DX, splash", what: "A faint station (a 1 kHz tone) with a strong one 5 kHz above, whose sideband covers its whole upper half. In SAM, press DX: it takes the lower sideband, away from the splash." },
+  { group: "MW", f: 1053e3, mode: "AM", label: "1053 kHz DX", what: "Medium wave at night: a faint station (a 1 kHz test tone) with a strong one 9 kHz above splashing into it. Press DX (or X): the filter narrows; in SAM it takes the side away from the neighbour." },
   { group: "SW", f: 5950e3, mode: "AM", chip: "49 m", label: "5.950 MHz", what: "Clean reference station: compare the others with this one." },
   { group: "SW", f: 5985e3, mode: "AM", chip: "49 m", label: "5.985 MHz", what: "A whistle from a nearby carrier. Audio & gain: click Notch (it turns green), and it's gone in about a second." },
   { group: "SW", f: 6010e3, mode: "AM", chip: "49 m", label: "6.010 MHz", what: "Fades in and out, with selective fading that makes it distort on AM. Switch to SAM: the distortion goes (the fading stays: that's real signal loss)." },
@@ -8972,6 +9124,7 @@ const DEMO_TOUR = [
   { group: "sstv", f: 14230e3, mode: "SSTV", label: "14.230 MHz SSTV", what: "SSTV: a test card in Martin M2, about a minute each, with a short gap between. The picture draws bottom left as it arrives; Save PNG keeps it." },
   { group: "MWST", f: 1330e3, mode: "AM", label: "1330 kHz AM stereo", what: "AM stereo (C-QUAM), as stations in North America, Australia and Japan sent it: a tone in the left ear, then the right, then music in stereo. AM and SAM find its 25 Hz pilot by themselves: after 2 seconds the ST light comes on and Stereo / Mono keys appear." },
   { group: "MWST", f: 1400e3, mode: "AM", label: "1400 kHz AM stereo at night", what: "The same AM stereo station heard by skywave at night: fading scrambles its stereo, so the radio stays in mono (as C-QUAM radios fall back) rather than play a garbled stereo image." },
+  { group: "LW", f: 17.2e3, mode: "CW", label: "17.2 kHz SAQ", what: "SAQ, the 1924 alternator transmitter at Grimeton in Sweden, on VLF: slow Morse, decoded bottom left. Below 100 kHz how much you hear depends on the stick and its input." },
   { group: "LW", f: 198e3, mode: "AM", label: "198 kHz", what: "Long-wave broadcaster, speech: the long-wave channels are 9 kHz apart. LW (Band panel) shows the whole band." },
   { group: "LW", f: 252e3, mode: "AM", label: "252 kHz", what: "A weaker long-wave station, music, fading a little." },
   { group: "LW", f: 350e3, mode: "CW", label: "350 kHz beacon", what: "A navigation beacon (NDB): its call sign, OGS, in slow Morse, over and over. Try CW, or AUTO." },
@@ -9125,6 +9278,10 @@ function makeDemoGenerator() {
   fmStation(99.3e6, 0.010, true, [P_POP[1], P_POP[0]], rdsTable(0xC201, 10, "OFFGRID ", "OFFgrid-SDR demo from a distant transmitter: stereo flickers and RDS comes and goes.", [(225 << 8) | 113]));
   fmStation(100.0e6, 0.25, false, [P_TALK, P_TALK], rdsTable(0xC203, 1, "TALK 100", "News and talk, in mono."));
   fmStation(101.1e6, 0.30, true, P_CLASS, rdsTable(0xC204, 14, "CLASSIC ", "Classical music in stereo."));
+  // (from 3.3, for DX) a faint station 100 kHz from a strong one (100.0), as on a crowded band at night: a steady 1 kHz test
+  //  tone, so how much of it comes through the noise and the neighbour can be measured, with DX off and on (the self-test does)
+  const TONE1K = (() => { const x = new Float32Array(AR); for (let i = 0; i < AR; i++) x[i] = 0.7 * Math.sin(2 * Math.PI * 1000 * i / AR); return x; })();
+  fmStation(100.1e6, 0.0045, false, [TONE1K, TONE1K], rdsTable(0xC2DD, 1, "DX TEST ", "A faint station beside a strong one: try DX."));
   const am = (f, amp, audio, opt = {}) => stations.push({ f, kind: "am", amp, audio, m: opt.m ?? 0.6, fade: opt.fade, hum: opt.hum, gate: opt.gate });
   // one shortwave band (49 m), a station per filter
   am(5950e3, 0.12, POP);                            // clean reference
@@ -9141,6 +9298,13 @@ function makeDemoGenerator() {
   // (from 2.4: long wave, for the LW button: two broadcasters on the 9 kHz raster, and a navigation beacon (NDB) sending
   //  its call sign slowly in Morse, as they do, over and over)
   am(198e3, 0.10, TALK_M); am(252e3, 0.05, CLASS2, { fade: 0.2 });
+  // (from 3.3, for DX) medium wave at night: a faint station on 1053 kHz with a strong one 9 kHz above it (1062), whose
+  //  sidebands splash into it; the faint one sends a steady 1 kHz tone, to measure (the self-test does, with DX off and on)
+  am(1053e3, 0.0035, TONE1K, { m: 0.8 }); am(1062e3, 0.14, POP);
+  //  and one where a side is worth losing: a faint station on 1098 kHz with a strong one 5 kHz above (off the channel plan, as
+  //  where 9 and 10 kHz plans meet across the Atlantic), whose lower sideband covers the faint one's upper half: SAM on the
+  //  lower side escapes it
+  am(1098e3, 0.006, TONE1K, { m: 0.8 }); am(1103e3, 0.10, POP);
   // (from 3.1) NOAA Weather Radio on 162.475 MHz (WX3): narrow FM, 4 kHz deviation. Two 40 s cycles in turn, each a warning
   // as the NWS sends one: its SAME header three times (16 bytes of 0xAB, then the header, 520.83 baud: 2083.3 / 1562.5 Hz),
   // a second apart; the 1050 Hz alert tone (4 s here: on the air 8-10 s); the message (speech); "NNNN" three times; then the
@@ -9237,6 +9401,8 @@ function makeDemoGenerator() {
   };
   stations.push({ f: 7425e3, kind: "fax", amp: 0.03, px: faxPixel });
   stations.push({ f: 7275e3, kind: "cw", amp: 0.02, key: cwKey("OFFGRID-SDR DESIGNED BY DIDDY", 1.2 / 20), dot: 1.2 / 20 });        // 20 WPM
+  // (from 3.3) SAQ on VLF, as on its Christmas Eve and Alexanderson Day transmissions: a slow Morse call, 12 WPM
+  stations.push({ f: 17.2e3, kind: "cw", amp: 0.03, key: cwKey("VVV VVV VVV CQ CQ CQ DE SAQ SAQ SAQ", 1.2 / 12), dot: 1.2 / 12 });
   stations.push({ f: 350e3, kind: "cw", amp: 0.02, key: cwKey("OGS    ", 1.2 / 7), dot: 1.2 / 7 });         // (from 2.4: a long-wave beacon (NDB), 7 WPM)
   stations.push({ f: 145.9e6, kind: "sat", amp: 0.02, period: 240, A: 3000, T: 50 });     // (from 2.4: a satellite beacon on a pass every 4 minutes)
   globalThis.__demoSat = stations[stations.length - 1];        // (for the self-test: where the satellite really is)
@@ -10368,6 +10534,18 @@ function sdrcRender() {
   if (typeof liteRender === "function") liteRender();
   // (from 2.3: the badge always says what OFFgrid-SDR is connected to: DEMO, RTL (a USB stick) or NET (SDRconnect))
   // (from 2.3: in the frequency panel's top line, before the band name: what OFFgrid-SDR is listening with)
+  // (from 3.3: TCP, for a stick through rtl_tcp: green keeping up, amber connecting or falling behind, red lost)
+  if (state.source === "rtltcp" && !window.__sdrDemo) { b.textContent = "TCP"; const now = performance.now(); tcp.dryTimes = (tcp.dryTimes || []).filter(t => now - t < 60000);
+    const need = (tcp.want.rate || curRate()) * 2 / 1e6, H = tcp.hist || [], got = H.length ? H.reduce((a, c) => a + c, 0) / H.length : 0,
+      behind = tcp.status === "connected" && running && ((tcp.lastDryAt && now - tcp.lastDryAt < 5000) || (H.length >= 3 && got < need * 0.95));
+    const st = tcp.status === "connected" ? (running ? (behind ? "wait" : "on") : "") : tcp.status === "connecting" ? "wait" : running ? "lost" : "";
+    b.className = "badge netbadge " + st;
+    const host = (tcp.url || tcpUrl(state.tcpAddr)).replace(/^wss?:\/\//, ""), lines = [`rtl_tcp · ${host || "no address"}${tcp.tuner ? " · " + tcpTunerName(tcp.tuner) + " tuner" : ""}`];
+    if (tcp.status === "connected" && running) { lines.push(`Network speed: ${got.toFixed(1)} of the ${need.toFixed(1)} MB/s needed (${need ? Math.round(100 * got / need) : 0}%)${behind ? ": falling behind" : ": keeping up"}`);
+      lines.push(`Buffer: ${Math.round(1000 * Math.max(0, (tcp.w - tcp.r) >> 1) / (tcp.want.rate || 2048000))} ms · Gaps in the last minute: ${tcp.dryTimes.length}`);
+      lines.push(`Sample rate ${((tcp.want.rate || curRate()) / 1e6).toFixed(3)} MHz · ${tcp.dsSent > 0 ? "direct sampling (" + (tcp.dsSent === 1 ? "I" : "Q") + ")" : "tuner"}${tcp.gain === null ? " · gain: the tuner's own (auto)" : ` · gain ${Number(tcp.gain).toFixed(1)} dB`}`); }
+    else lines.push(tcp.status === "connecting" ? "Connecting…" : running ? "Connection lost: trying again every few seconds" : "Not connected (Power on connects)");
+    lines.push("Green: keeping up · Amber: connecting or falling behind · Red: connection lost"); srcTip(lines.join("\n")); return; }
   if (!on) { const demo = !!window.__sdrDemo; b.textContent = demo ? "DEMO" : "RTL"; b.className = "badge netbadge" + (running ? " on" + (demo ? "" : " rtl") : "");
     srcTip(demo ? "Demo mode: no radio connected; the stations are simulated, for trying OFFgrid-SDR out" :
       `RTL-SDR stick on USB${usb.info ? `: ${[usb.info.maker, usb.info.name].filter(Boolean).join(" ") || "VID " + usb.info.vid + " PID " + usb.info.pid}` : ""}${usb.info && typeof isV4 !== "undefined" && isV4 ? " (V4)" : ""}${running ? ` · ${(curRate() / 1e6).toFixed(3)} MHz sample rate` : " (switched off)"}${usb.errors ? ` · ${usb.errors} USB error${usb.errors === 1 ? "" : "s"} so far` : ""}` +
@@ -10402,6 +10580,15 @@ function devChooserBuild(box) {
   box.innerHTML = `<p><b>Select device to connect to</b></p>
     <label><input type="radio" name="${id}Src" value="rtl"> <b>RTL-SDR</b> (a USB stick: the usual choice)</label>
     <label><input type="radio" name="${id}Src" value="sdrconnect"> <b>SDRconnect</b> (an SDRplay RSP, on a computer on your network)</label>
+    <label><input type="radio" name="${id}Src" value="rtltcp"> <b>rtl_tcp</b> (an RTL-SDR stick on another computer on your network, through rtl_tcp and websockify)</label>
+    <div class="tcprow" hidden><input type="text" list="tcpHist" placeholder="The address of the computer with the stick, e.g. 192.168.1.30 or raspberrypi.local" aria-label="The name or IP address (and port) of websockify, on the computer running rtl_tcp" autocomplete="off" spellcheck="false">
+      <button type="button" class="cwbtn" data-act="tcptest" title="Check rtl_tcp answers there through websockify, which stick it has, and whether the network can carry its samples">Test</button></div>
+    <div class="devhint tcphint" hidden>On the computer with the stick (a Raspberry Pi, say), run rtl_tcp and, beside it, <b>websockify</b>: a web page can't talk to rtl_tcp directly, and websockify passes its data through unchanged. On a Raspberry Pi or other Linux, type these <b>on that computer</b>:
+      <div class="tcpstep">Once, to install them:</div>
+      <div class="tcpline"><code class="tcpcmd">sudo apt install -y rtl-sdr websockify</code><button type="button" class="cwbtn tcpcopy" title="Copy this command, to paste into a terminal on that computer">Copy</button></div>
+      <div class="tcpstep">Then each time, to start them (Ctrl+C stops websockify; <code>pkill rtl_tcp</code> stops rtl_tcp):</div>
+      <div class="tcpline"><code class="tcpcmd">hostname -I; rtl_tcp -a 127.0.0.1 -p 1234 &amp; websockify 1235 127.0.0.1:1234</code><button type="button" class="cwbtn tcpcopy" title="Copy this command, to paste into a terminal on that computer">Copy</button></div>
+      There, 127.0.0.1 means "this same computer": rtl_tcp only talks to websockify, and websockify is what your network sees. The first thing it prints (from <code>hostname -I</code>) is that computer's address on your network, for example <b>192.168.1.30</b>: enter that <b>here</b> (or its name, such as raspberrypi.local), and press Test. Port ${TCP_PORT} is assumed; add :port for another (192.168.1.30:8000). For an RTL-SDR Blog V4, use the RTL-SDR Blog driver's rtl_tcp, which knows the V4's HF upconverter. On Windows, websockify installs with Python (<code>pip install websockify</code>) and <code>ipconfig</code> shows the address. Open OFFgrid-SDR from a downloaded file, not an https:// address. rtl_tcp serves one program at a time.</div>
     <div class="sdrcrow" hidden><input type="text" list="sdrcHist" placeholder="PC name or IP address, e.g. shack-pc or 192.168.1.20" aria-label="The PC name or IP address of the computer running SDRconnect" autocomplete="off" spellcheck="false">
       <button type="button" class="cwbtn" data-act="test" title="Check SDRconnect answers there, which device it has, and whether the network can carry the full stream">Test</button>
 </div>
@@ -10437,6 +10624,28 @@ function devChooserBuild(box) {
       say(`Found: ${r.device || "SDRplay RSP"}, SDRconnect API ${r.api}. Press Power on to use it.`, true); sdrcSpeedSay(res, t);
       try { sdrc.ws.close(); } catch { } sdrc.status = "off"; }
     else say(r.error, false); };
+  // (from 3.3: rtl_tcp's address and Test: the connection, the stick it has, and a speed check; what's wrong said plainly)
+  const tcpRow = box.querySelector(".tcprow"), tcpAddr = tcpRow.querySelector("input"), tcpHint = box.querySelector(".tcphint");
+  tcpAddr.oninput = () => { state.tcpAddr = tcpAddr.value.trim(); saveState(); };
+  // (the Copy keys: the command beside each, to paste into a terminal on the computer with the stick. The clipboard, or
+  //  where a page opened from a file may not use it, the older way, through a hidden text box)
+  for (const btn of box.querySelectorAll(".tcpcopy")) btn.onclick = async () => { const txt = btn.previousElementSibling.textContent;
+    let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch { }
+    if (!ok) { const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "position:fixed; left:-9999px"; document.body.append(ta); ta.select(); try { ok = document.execCommand("copy"); } catch { } ta.remove(); }
+    btn.textContent = ok ? "Copied" : "Select it"; btn.classList.toggle("done", ok); if (!ok) { const r = document.createRange(); r.selectNodeContents(btn.previousElementSibling); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    setStatus(ok ? "Copied: paste it into a terminal on the computer with the stick" : "Couldn't copy here: the command is selected, so Ctrl+C copies it");
+    clearTimeout(btn.__t); btn.__t = setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 2000); };
+  tcpRow.querySelector('[data-act=tcptest]').onclick = async () => {
+    const sb = box.querySelector(".speedbox"); sb.hidden = true; sb.textContent = ""; say("Testing…");
+    if (running && state.source === "rtltcp" && tcp.status === "connected") { say(`Connected: rtl_tcp with an ${tcpTunerName(tcp.tuner)} tuner (${tcp.gainCount} gain steps).`, true);
+      const got = tcp.rateMBs || 0, need = (tcp.want.rate || curRate()) * 2 / 1e6; sb.hidden = false; sb.className = "speedbox" + (got >= need * 0.97 ? " good" : " warn");
+      sb.textContent = `Network: ${got.toFixed(1)} of the ${need.toFixed(1)} MB/s needed at ${((tcp.want.rate || curRate()) / 1e6).toFixed(3)} MHz (measured while listening).`; return; }
+    if (state.source === "rtltcp" && running) { say("Power off first, then Test: rtl_tcp serves one program at a time", false); return; }
+    const r = await tcpConnect(tcpAddr.value);
+    if (!r.ok) { say(r.error, false); return; }
+    say(`Found: rtl_tcp with an ${r.tunerName} tuner (${r.gainCount} gain steps). Measuring the network…`, true); sdrcSpeedBusy(sb, 2.4e6); { const d = sb.querySelector("div"); if (d) d.textContent = "Taking rtl_tcp's samples at 2.4 MHz for a few seconds, to see if this link can carry them (4.8 MB/s)."; }
+    let t; try { t = await tcpSpeedTest(); } catch (e) { t = { error: "The speed test stopped: " + (e && e.message || e) }; }
+    tcpStop(); say(`Found: rtl_tcp with an ${r.tunerName} tuner (${r.gainCount} gain steps).${state.source === "rtltcp" ? " Press Power on to use it." : " Choose rtl_tcp above, then Power on, to use it."}`, true); tcpSpeedSay(sb, t); };
   const selRow = box.querySelector(".sdrcsel"), devSel = box.querySelector("[data-sel=device]");
   devSel.onchange = () => { sdrcSend("selected_device_name", "", devSel.value); diagEv("sdrconnect", { state: "device", name: devSel.value }); };
   const antBox = box.querySelector(".sdrcants"), antRows = box.querySelector(".antrows"), crossIn = box.querySelector("[data-in=cross]");
@@ -10466,9 +10675,10 @@ function devChooserBuild(box) {
   //  and the note above them which device is in use; SDRconnect's settings shown when it's either)
   box.__sync = () => { const chosen = (autoDev && autoDev.pref) || state.source || "rtl"; for (const r of radios) r.checked = r.value === chosen;
     const net = state.source === "sdrconnect" || chosen === "sdrconnect"; row.hidden = !net; hint.hidden = !net;
+    { const t = chosen === "rtltcp"; tcpRow.hidden = !t; tcpHint.hidden = !t; if (document.activeElement !== tcpAddr) tcpAddr.value = state.tcpAddr || ""; }
     // (from 2.5: a device standing in for the one chosen, said here: the choice shown is the one in use this session)
     { let n = box.querySelector(".devstandin"); if (!n) { n = document.createElement("div"); n.className = "devhint devstandin"; box.prepend(n); }
-      const nm = v => v === "sdrconnect" ? "SDRconnect" : "the RTL-SDR stick", sb = autoDev && autoDev.pref && autoDev.pref !== (state.source || "rtl");
+      const nm = v => v === "sdrconnect" ? "SDRconnect" : v === "rtltcp" ? "rtl_tcp" : "the RTL-SDR stick", sb = autoDev && autoDev.pref && autoDev.pref !== (state.source || "rtl");
       n.hidden = !sb; if (sb) n.textContent = `Your choice is ${nm(autoDev.pref)}, but it wasn't there at Power on, so ${nm(state.source || "rtl")} is in use for this session. ${nm(autoDev.pref).replace(/^t/, "T")} is tried first again at the next Power on, or click it below to switch now.`; }
     liteRow.hidden = !net; liteIn.checked = !!state.sdrcLite;
     profRow.hidden = !net; if (document.activeElement !== profIn) profIn.value = state.sdrcProfile || "";
@@ -10511,16 +10721,30 @@ async function devSourceSet(v) {
   if (autoDev) { autoDev.pref = null; autoDev.explicit = true; }
   if ((state.source || "rtl") === v) { saveStateNow(); devChooserSync(); return; }     // (the device standing in, chosen: now the choice, saved)
   if (running) await powerToggle(); state.source = v; radio = null; if (v !== "sdrconnect") { try { sdrc.ws && sdrc.ws.close(); } catch { } sdrc.status = "off"; }
+  if (v !== "rtltcp") tcpStop(); if (typeof panAvail === "function" && el.panBtn) panAvail();
   saveStateNow(); diagEv("source", { source: v }); devChooserSync(); renderBias(); sdrcRender(); loadBandGain();     // (sdrcRender: LITE and the span switch shown or hidden at once; from 3.0, that device's own gain for this band)
-  setStatus(v === "sdrconnect" ? "SDRconnect selected: enter its address, then Test or Connect" : "RTL-SDR selected: press Power on to use the USB stick");
+  setStatus(v === "sdrconnect" ? "SDRconnect selected: enter its address, then Test or Connect" : v === "rtltcp" ? "rtl_tcp selected: enter the address of websockify on the computer with the stick, then Test or Power on" : "RTL-SDR selected: press Power on to use the USB stick");
 }
-setTimeout(() => { for (const b of [el.suDevice, el.setDevice]) devChooserBuild(b); sdrcHistRender(); devChooserSync(); // (the noise filter panel dimmed, with a note, where the filters aren't applied: DAB, DRM, wideband FM and the digital modes)
+setTimeout(() => { for (const b of [el.suDevice, el.setDevice]) devChooserBuild(b); sdrcHistRender(); tcpHistRender(); devChooserSync(); // (the noise filter panel dimmed, with a note, where the filters aren't applied: DAB, DRM, wideband FM and the digital modes)
 function noiseBoxRender() { if (!el.noiseBox) return; const part = !noiseFiltersOn() && cleanFiltersOn(), off = !noiseFiltersOn() && !part; const m = state.modes[state.band];
   for (const r of el.noiseBox.querySelectorAll(".nrow")) { const lab = (r.querySelector(".nlab") || {}).textContent || ""; const dim = part && !/^(Hum|Blanker)/.test(lab.trim());
     r.style.opacity = dim ? 0.4 : ""; r.style.pointerEvents = dim ? "none" : ""; }
   const why = part ? "· in this mode, only the hum filter and blanker" : !off ? "" : m === "DAB" || m === "DRM" || m === "WBFM" ? "· not used in DAB, DRM or wideband FM" : "· not used in this mode or band (MW and SW only)";
   if (el.noiseBox.classList.contains("filtersoff") !== off || el.noiseOff.textContent !== why) { el.noiseBox.classList.toggle("filtersoff", off); el.noiseOff.hidden = !why; el.noiseOff.textContent = why; } }
-setInterval(() => { noiseBoxRender(); if (state.source !== "sdrconnect" || window.__sdrDemo) { sdrcRender(); return; }      // (DEMO / RTL: the badge kept current too)
+setInterval(() => { noiseBoxRender();
+  // (from 3.3: rtl_tcp: what's arriving, each second, for the TCP badge, and a warning (every 30 s at most) when the network
+  //  can't keep up, with the fix: a lower sample rate)
+  if (state.source === "rtltcp" && !window.__sdrDemo) { const now = performance.now();
+    const fresh = tcp._b0 === undefined; tcp.rateMBs = !fresh ? (tcp.bytes - tcp._b0) / 1e6 / ((now - tcp._t0) / 1000) : 0; tcp._b0 = tcp.bytes; tcp._t0 = now;
+    if (running && tcp.status === "connected") { if (!fresh) { (tcp.hist ||= []).push(tcp.rateMBs); if (tcp.hist.length > 5) tcp.hist.shift(); }     // (a first second, just after a change of rate, isn't a measurement)
+      const need = (tcp.want.rate || curRate()) * 2 / 1e6, got = tcp.hist.reduce((a, b) => a + b, 0) / tcp.hist.length;
+      if (tcp.hist.length === 5 && got < need * 0.95 && (tcp.shortSaid === undefined || now - tcp.shortSaid > 30000)) { tcp.shortSaid = now;
+        diagEv("rtl_tcp", { state: "network short", got: +got.toFixed(2), need: +need.toFixed(2) });
+        setStatus(`The network is delivering ${got.toFixed(1)} of the ${need.toFixed(1)} MB/s rtl_tcp needs at this sample rate, so the display will stutter: a lower sample rate (Settings → Device) needs less`, true); }
+      if (typeof diag !== "undefined" && diag.ticks && diag.ticks.length) { const t = diag.ticks[diag.ticks.length - 1];
+        if (!t.tcp) t.tcp = { st: tcp.status, MBs: +(tcp.rateMBs || 0).toFixed(2), bufMs: Math.round(1000 * ((tcp.w - tcp.r) >> 1) / (tcp.want.rate || 2048000)), dry: tcp.dry, dropped: tcp.dropped }; } }
+    sdrcRender(); return; }
+  if (state.source !== "sdrconnect" || window.__sdrDemo) { sdrcRender(); return; }      // (DEMO / RTL: the badge kept current too)
   if (state.source === "sdrconnect") { const now = performance.now();
   sdrc.rateMBs = sdrc._b0 !== undefined ? (sdrc.bytes - sdrc._b0) / 1e6 / ((now - sdrc._t0) / 1000) : 0; sdrc._b0 = sdrc.bytes; sdrc._t0 = now; sdrcRender();
   if (running && sdrc.status === "connected") { (sdrc.hist ||= []).push(sdrc.rateMBs || 0); if (sdrc.hist.length > 5) sdrc.hist.shift();
@@ -10546,6 +10770,172 @@ function sdrcLost() {
     sdrc.status = "lost"; sdrcRender(); setTimeout(again, 3000); };
   setTimeout(again, 1000);
 }
+// ==== rtl_tcp (from 3.3): an RTL-SDR stick on another computer, through rtl_tcp ====
+// rtl_tcp (Osmocom's, or the RTL-SDR Blog's) serves a stick over a plain TCP connection: a 12-byte greeting ("RTL0", the
+// tuner type, the number of gain steps), then the stick's samples, 8 bits each of I and Q (127.5 is zero), for as long as
+// the connection lasts; commands go the other way, 5 bytes each (a command number, then a 32-bit value, high byte first).
+// A web page can't open a plain TCP connection, only a WebSocket, so websockify runs beside rtl_tcp and passes the bytes
+// through unchanged. Built as SDRconnect's input is: a pretend stick the radio pulls samples from, filled from the
+// network; its tuning, sample rate, gain, frequency correction, direct sampling and bias-tee go to rtl_tcp as commands, as
+// the USB driver would send them to a stick. rtl_tcp never confirms anything, so after each retune the samples already on
+// their way are dropped for a moment (TCP_SETTLE_MS), so the old frequency's can't be taken for the new one's.
+// Tested against the real rtl_tcp (Osmocom's source, unchanged, over a pretend stick that logs every command) through
+// the real websockify: see the notes with the self-test
+const tcp = { ws: null, status: "off", url: "", tuner: 0, gainCount: 0, buf: new Uint8Array(1 << 23), w: 0, r: 0, hdr: [], bytes: 0,
+  want: { center: null, rate: null }, dsMethod: 2, dsSent: -1, agcSent: -1, gain: null, ppm: 0, bias: false, skipUntil: 0, primed: false,
+  under: 0, dropped: 0, dry: 0, on: false, sent: [] };
+const TCP_MASK = (1 << 23) - 1;                 // (8 MB: 1.7 s at 2.4 MHz)
+const TCP_PORT = 1235;                          // (websockify's port when none is typed: the one the help's commands use)
+// (after a retune, samples arriving this long after it are dropped: rtl_tcp hands the stick's samples on in 256 kB buffers
+//  (librtlsdr's usual), 55 ms each at 2.4 MHz but 128 ms at 1.024 MHz, and on the bench the old frequency's were still
+//  arriving one buffer after the command. So two and a half buffers, and 50 ms for the network: 160 ms at 2.4 MHz,
+//  370 ms at 1.024)
+const tcpSettleMs = rate => Math.round(2.5 * 131072 / (rate || 2.4e6) * 1000 + 50);
+const TCP_SETTLE_MS = 160;                      // (the usual, at 2.4 MHz: for the seek's waits)
+const TCP_TUNERS = { 1: "E4000", 2: "FC0012", 3: "FC0013", 4: "FC2580", 5: "R820T", 6: "R828D" };
+// (below this frequency the tuner can't go, and an R820T stick (a V3, say) uses direct sampling, as on USB. An R828D is
+//  taken for an RTL-SDR Blog V4, whose own driver tunes the bands below 28.8 MHz through its upconverter: no direct
+//  sampling is sent to it. A V4 needs the RTL-SDR Blog driver on its computer for that; Osmocom's doesn't know the V4)
+const TCP_MIN_F = { 1: 52e6, 2: 22e6, 3: 22e6, 4: 146e6, 5: 24e6, 6: 0 };
+const tcpTunerName = t => t === 5 ? "R820T/R820T2" : t === 6 ? "R828D (RTL-SDR Blog V4)" : TCP_TUNERS[t] || `type ${t}`;
+function tcpUrl(a) { a = String(a || "").trim(); if (!a) return ""; if (!/^wss?:\/\//i.test(a)) a = "ws://" + a;
+  if (!/^wss?:\/\/(\[[^\]]+\]|[^/:]+):\d+/i.test(a)) a = a.replace(/^(wss?:\/\/(\[[^\]]+\]|[^/:]+))/i, "$1:" + TCP_PORT); return a; }
+const tcpHostPort = url => { const m = String(url).match(/^wss?:\/\/(\[[^\]]+\]|[^/:]+):(\d+)/i); return m ? [m[1], +m[2]] : [url, TCP_PORT]; };
+// (the last 5 addresses that connected, as SDRconnect's are kept: only ones that worked)
+function tcpRemember(addr) { const a = String(addr || "").trim(); if (!a) return; const k = tcpUrl(a).toLowerCase();
+  state.tcpHistory = [a, ...(state.tcpHistory || []).filter(x => tcpUrl(x).toLowerCase() !== k)].slice(0, 5); saveState(); tcpHistRender(); }
+function tcpHistRender() { let dl = document.getElementById("tcpHist"); if (!dl) { dl = document.createElement("datalist"); dl.id = "tcpHist"; document.body.append(dl); }
+  dl.textContent = ""; for (const a of state.tcpHistory || []) { const o = document.createElement("option"); o.value = a; dl.append(o); } }
+// (a command: its number, then its value as 4 bytes, high byte first; negative values (the frequency correction) as
+//  their 32-bit two's complement, which rtl_tcp reads back as the signed number)
+const TCP_CMD = { freq: 0x01, rate: 0x02, gainMode: 0x03, gain: 0x04, ppm: 0x05, agc: 0x08, ds: 0x09, bias: 0x0e };
+function tcpCmdBytes(cmd, val) { const b = new ArrayBuffer(5), v = new DataView(b); v.setUint8(0, cmd); v.setUint32(1, Math.round(val) >>> 0, false); return b; }
+function tcpSend(name, val) { const c = TCP_CMD[name]; if (!tcp.ws || tcp.ws.readyState !== 1) return false;
+  tcp.ws.send(tcpCmdBytes(c, val)); tcp.sent.push([name, Math.round(val)]); if (tcp.sent.length > 60) tcp.sent.shift(); return true; }
+function tcpGainSend() {
+  if (tcp.gain === null || tcp.gain === undefined) { tcpSend("gainMode", 0); }
+  else { tcpSend("gainMode", 1); tcpSend("gain", Math.round(Number(tcp.gain) * 10)); }     // (tenths of a dB: rtl_tcp picks the tuner's nearest step)
+  const agc = tcp.dsSent > 0 && (tcp.gain === null || tcp.gain === undefined) ? 1 : 0;      // (direct sampling: the RTL chip's own AGC stands in for "auto", as on USB)
+  if (agc !== tcp.agcSent) { tcpSend("agc", agc); tcp.agcSent = agc; } }
+// (everything sent again: after connecting, and after a reconnection)
+function tcpApplyAll() { tcp.dsSent = -1; tcp.agcSent = -1; tcp.want = { center: null, rate: null }; tcpGainSend(); tcpSend("ppm", tcp.ppm || 0); tcpSend("bias", tcp.bias ? 1 : 0); }
+// (the bytes, into the ring: the stream's 2-byte pairs (I, Q) stay in step however the network splits them, as the
+//  ring's positions count bytes from the stream's start)
+function tcpIn(u8) {
+  const n = u8.length; let w = tcp.w; const B = tcp.buf;
+  const at = w & TCP_MASK, first = Math.min(n, B.length - at); B.set(u8.subarray(0, first), at); if (first < n) B.set(u8.subarray(first), 0);
+  w += n; tcp.w = w; tcp.bytes += n;
+  if (performance.now() < tcp.skipUntil) { tcp.r = w - (w & 1); return; }          // (just retuned: still the old frequency's)
+  if (w - tcp.r > TCP_MASK) { tcp.r = w - (w & 1) - 2 * Math.floor((TCP_MASK >> 2)); tcp.dropped++; } }
+// (a WebSocket made here, or by the self-test's pretend server)
+const tcpNewWs = url => typeof window.__tcpWsFactory === "function" ? window.__tcpWsFactory(url) : new WebSocket(url);
+// Connecting, and saying plainly what's wrong when it doesn't work. A browser never says WHY a connection failed, so it's
+// told apart by what happens and how fast: no answer at all for seconds (the computer isn't reachable); refused at once
+// (the computer is there, but nothing on that port talks to web pages: no websockify, or rtl_tcp's own port typed);
+// websockify answering but closing without a word, or saying nothing (rtl_tcp isn't running, is on another port, or is
+// busy with another program: it serves one at a time); or something answering that isn't rtl_tcp
+function tcpConnect(addr, timeoutMs = 4000) {
+  return new Promise(resolve => {
+    const url = tcpUrl(addr); if (!url) { resolve({ ok: false, kind: "noaddr", error: "No address: enter the name or IP address of the computer running rtl_tcp and websockify (Settings → Device)" }); return; }
+    const [host, port] = tcpHostPort(url);
+    try { tcp.closing = true; tcp.ws && tcp.ws.close(); } catch { } tcp.closing = false;
+    let done = false, opened = false, greeted = false, to = null; const t0 = performance.now();
+    const finish = r => { if (done) return; done = true; clearTimeout(to); if (!r.ok) diagEv("rtl_tcp", { state: "failed", kind: r.kind, url, ms: Math.round(performance.now() - t0) }); resolve(r); };
+    if (/^https:/i.test(location.protocol) && /^ws:/i.test(url)) { finish({ ok: false, kind: "https", error: `This page was opened from an https:// address, and the browser won't let it make the plain ws:// connection websockify offers. Open OFFgrid-SDR from a downloaded file (or an http:// address) to use rtl_tcp` }); return; }
+    let ws; try { ws = tcpNewWs(url); } catch (e) { finish({ ok: false, kind: "bad", error: `That address isn't usable (${url})` }); return; }
+    tcp.ws = ws; tcp.url = url; tcp.status = "connecting"; tcp.hdr = []; tcp.w = 0; tcp.r = 0; tcp.primed = false; ws.binaryType = "arraybuffer";
+    const own = port === 1234 ? ` Port 1234 is usually rtl_tcp's own: a web page can't use rtl_tcp directly, so websockify has to run beside it, and its port is the one to enter here (${TCP_PORT} in the help's example).` : "";
+    to = setTimeout(() => { if (done) return;
+      if (!opened) finish({ ok: false, kind: "noanswer", error: `No answer from ${host} on port ${port}: is the computer on, is the address right, and is port ${port} allowed through its firewall?` });
+      else if (!greeted) finish({ ok: false, kind: "nogreeting", error: `websockify answered at ${host}:${port}, but rtl_tcp sent nothing. Is rtl_tcp running, on the port websockify passes to (1234 in the help's example), and not already in use by another program? It serves one program at a time.` });
+      try { ws.close(); } catch { } }, timeoutMs);
+    ws.onopen = () => { if (tcp.ws !== ws) return; opened = true; diagEv("rtl_tcp", { state: "websocket open", url, ms: Math.round(performance.now() - t0) }); };
+    ws.onerror = () => { };            // (the close, which always follows, says more)
+    ws.onclose = () => { if (tcp.ws !== ws || tcp.closing) return; const was = tcp.status; tcp.status = "off";
+      if (!done) {
+        if (!opened) { const fast = performance.now() - t0 < 1500;
+          finish(fast ? { ok: false, kind: "refused", error: `${host} answered, but nothing on port ${port} accepts a web page's connection: is websockify running there, on that port?${own}` }
+                      : { ok: false, kind: "noanswer", error: `No answer from ${host} on port ${port}: is the computer on, is the address right, and is port ${port} allowed through its firewall?` }); }
+        else if (!greeted) finish({ ok: false, kind: "noserver", error: `websockify is running at ${host}:${port}, but couldn't reach rtl_tcp: is rtl_tcp running on that computer, on the port websockify passes to? (websockify ${TCP_PORT} localhost:1234 passes to 1234)` });
+        else finish({ ok: false, kind: "closed", error: `The connection to rtl_tcp at ${host}:${port} closed` });
+        return; }
+      if (was === "connected" && tcp.on) { diagEv("rtl_tcp", { state: "lost", url }); tcpLost(); } };
+    ws.onmessage = e => { if (tcp.ws !== ws) return;
+      let u8; if (e.data instanceof ArrayBuffer) u8 = new Uint8Array(e.data);
+      else if (typeof e.data === "string") { try { const s = atob(e.data); u8 = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i); } catch { return; } }     // (an old websockify, base64)
+      else return;
+      if (!greeted) { let i = 0; while (tcp.hdr.length < 12 && i < u8.length) tcp.hdr.push(u8[i++]);
+        if (tcp.hdr.length < 12) return;
+        const h = tcp.hdr; if (h[0] !== 0x52 || h[1] !== 0x54 || h[2] !== 0x4c || h[3] !== 0x30) {    // "RTL0"
+          finish({ ok: false, kind: "notrtltcp", error: `Something answered at ${host}:${port}, but it isn't rtl_tcp (no "RTL0" greeting): is websockify passing to rtl_tcp's port, and not to another program?` });
+          try { tcp.closing = true; ws.close(); } catch { } tcp.closing = false; tcp.status = "off"; return; }
+        greeted = true; tcp.tuner = (h[4] << 24 | h[5] << 16 | h[6] << 8 | h[7]) >>> 0; tcp.gainCount = (h[8] << 24 | h[9] << 16 | h[10] << 8 | h[11]) >>> 0;
+        tcp.status = "connected"; tcp.connectedAt = performance.now(); tcpRemember(addr);
+        diagEv("rtl_tcp", { state: "connected", url, tuner: tcpTunerName(tcp.tuner), gainSteps: tcp.gainCount, ms: Math.round(performance.now() - t0) });
+        finish({ ok: true, url, tuner: tcp.tuner, tunerName: tcpTunerName(tcp.tuner), gainCount: tcp.gainCount });
+        u8 = u8.subarray(i); if (!u8.length) return; }
+      tcpIn(u8); };
+  });
+}
+// (the generator the radio pulls from, as SDRconnect's is: retunes and sample rates passed on; samples handed over from the
+//  ring, with the same small reserve against the network's ups and downs (deeper on DAB), and the latency kept short)
+function tcpGen(first, rate, center, I, Q) {
+  if (rate !== tcp.want.rate) { tcp.want.rate = rate; tcpSend("rate", rate); diagEv("rtl_tcp", { state: "rate", rate }); tcp.hist = []; tcp._b0 = undefined; tcp.rateAt = performance.now(); /* (the speed measured afresh at the new rate) */ tcp.skipUntil = performance.now() + tcpSettleMs(rate); tcp.r = tcp.w - (tcp.w & 1); tcp.primed = false; }
+  if (Math.round(center) !== Math.round(tcp.want.center ?? -1)) {
+    const ds = tcp.tuner === 6 ? 0 : center < (TCP_MIN_F[tcp.tuner] ?? 24e6) ? (tcp.dsMethod | 0) : 0;
+    if (ds !== tcp.dsSent) { tcpSend("ds", ds); tcp.dsSent = ds; tcpGainSend(); }
+    tcp.want.center = center; tcpSend("freq", Math.round(center));
+    tcp.skipUntil = performance.now() + tcpSettleMs(rate); tcp.r = tcp.w - (tcp.w & 1); tcp.primed = false; }
+  const deep = state.modes[state.band] === "DAB", primeS = deep ? 0.45 : 0.1, maxS = deep ? 0.75 : 0.4, keepS = deep ? 0.5 : 0.15;
+  const n = I.length; let avail = (tcp.w - tcp.r) >> 1;
+  if (avail > rate * maxS) { tcp.r = tcp.w - (tcp.w & 1) - 2 * Math.round(rate * keepS); avail = (tcp.w - tcp.r) >> 1; tcp.dropped++; }
+  if (!tcp.primed && avail >= rate * primeS) tcp.primed = true;
+  if (!tcp.primed || avail < n) { I.fill(0); Q.fill(0); if (tcp.primed && performance.now() > tcp.skipUntil && performance.now() - (tcp.rateAt || 0) > 3000) { tcp.under += n; tcp.primed = false; tcp.dry++; tcp.lastDryAt = performance.now(); (tcp.dryTimes ||= []).push(tcp.lastDryAt); } return; }
+  const B = tcp.buf; let r = tcp.r;
+  for (let i = 0; i < n; i++) { I[i] = (B[r & TCP_MASK] - 127.5) / 127.5; Q[i] = (B[(r + 1) & TCP_MASK] - 127.5) / 127.5; r += 2; }
+  tcp.r = r;
+}
+// (the radio's pretend stick, fed by tcpGen: the calls the radio makes to a stick go to rtl_tcp instead. Its own gain and
+//  frequency correction stay unused (they'd change the samples here): rtl_tcp's stick does those)
+function rtlTcpProvider() {
+  const FD = window.SDRLIB.fakertl.FakeRtlDevice;
+  return new RtlProvider({ get: async () => { const d = new FD(tcpGen);
+    d.setGain = async g => { tcp.gain = g; tcpGainSend(); }; d.getGain = () => tcp.gain;
+    d.setFrequencyCorrection = async p => { tcp.ppm = Math.round(Number(p) || 0); tcpSend("ppm", tcp.ppm); }; d.getFrequencyCorrection = () => tcp.ppm;
+    d.setDirectSamplingMethod = async m => { tcp.dsMethod = Number(m) || 0; tcp.want.center = null; }; d.getDirectSamplingMethod = () => tcp.dsMethod;
+    d.enableBiasTee = async on => { tcp.bias = !!on; tcpSend("bias", on ? 1 : 0); }; d.isBiasTeeEnabled = () => tcp.bias;
+    const rs = d.readSamples.bind(d); d.readSamples = async n => { const x = await rs(n); x.directSampling = tcp.dsSent > 0; return x; };
+    return d; } });
+}
+function tcpStop() { tcp.on = false; try { tcp.closing = true; tcp.ws && tcp.ws.close(); } catch { } tcp.closing = false; tcp.ws = null; tcp.status = "off"; }
+// (the connection lost while the radio is on: as SDRconnect's, a new attempt every 3 s; once back, everything sent again)
+function tcpLost() {
+  if (!running || state.source !== "rtltcp" || tcp.retrying) return; tcp.retrying = true; tcp.status = "lost"; sdrcRender();
+  setStatus(`Lost the connection to rtl_tcp at ${tcp.url}: trying again every few seconds…`, true);
+  const again = async () => { if (!running || state.source !== "rtltcp") { tcp.retrying = false; return; }
+    const r = await tcpConnect(state.tcpAddr, 4000);
+    if (r.ok) { tcp.retrying = false; tcp.on = true; tcpApplyAll(); diagEv("rtl_tcp", { state: "reconnected", url: tcp.url }); setStatus(`Reconnected to rtl_tcp at ${tcp.url}`); sdrcRender(); return; }
+    tcp.status = "lost"; sdrcRender(); setTimeout(again, 3000); };
+  setTimeout(again, 1000);
+}
+// (Test's speed check: rtl_tcp streams at 2.4 MHz (4.8 MB/s, the most OFFgrid-SDR uses with a stick) for 3 s, and what
+//  arrives is measured: if the network keeps up with that, it keeps up with any rate; if not, the fastest rate it can carry)
+async function tcpSpeedTest() {
+  if (!tcp.ws || tcp.status !== "connected") return { error: "Not connected" };
+  const rate = 2.4e6; tcpSend("rate", rate); tcpSend("freq", 100e6); tcpSend("gainMode", 0);
+  await new Promise(r => setTimeout(r, 700)); if (tcp.status !== "connected") return { error: "The connection closed during the test" };
+  const b0 = tcp.bytes, t0 = performance.now(); await new Promise(r => setTimeout(r, 3000));
+  const got = (tcp.bytes - b0) / 1e6 / ((performance.now() - t0) / 1000), need = rate * 2 / 1e6;
+  tcp.want = { center: null, rate: null };            // (the radio sets its own at Power on)
+  return { got, need, rate };
+}
+function tcpSpeedSay(sb, t) { if (!sb) return;
+  sb.hidden = false; if (t.error) { sb.className = "speedbox bad"; sb.textContent = t.error; return; }
+  const pct = Math.round(100 * t.got / t.need), fits = [2.4e6, 2.048e6, 1.024e6].find(r => r * 2 / 1e6 <= t.got * 0.95);
+  sb.className = "speedbox" + (pct >= 97 ? " good" : pct >= 90 ? " warn" : " bad");
+  sb.textContent = pct >= 97 ? `Network: ${t.got.toFixed(1)} MB/s arriving at 2.4 MHz (${t.need.toFixed(1)} needed): it keeps up at any sample rate.`
+    : pct >= 90 ? `Network: ${t.got.toFixed(1)} of the ${t.need.toFixed(1)} MB/s needed at 2.4 MHz: it only just keeps up. A lower sample rate (Settings → Device) leaves room to spare.`
+    : `Network: only ${t.got.toFixed(1)} of the ${t.need.toFixed(1)} MB/s needed at 2.4 MHz.${fits ? ` ${(fits / 1e6).toFixed(3)} MHz (${(fits * 2 / 1e6).toFixed(1)} MB/s) should fit: choose it in Settings → Device.` : " Even 1.024 MHz may stutter: a cable, or the stick nearer the router, would help."}`; }
 function demoProvider() {
   demoGen ??= makeDemoGenerator();
   // The simulated stick only buffers 0.1 s, so any page pause longer than that makes it skip
@@ -10990,10 +11380,10 @@ const BANDS = {
   // (from 2.4, a user's suggestion: long wave, 100-500 kHz: the broadcasters (148.5-283.5 kHz, 9 kHz apart), the
   //  navigation beacons (NDBs), the 136 and 472 kHz amateur bands, NAVTEX on 490 and 518 kHz. A stick needs direct
   //  sampling (or an upconverter) down here, as for MW)
-  LW: { name: "Long wave",    min: 100e3,  max: 500e3,  unit: "kHz", dec: 0, mode: "AM",   steps: [9e3, 1e3, 500, 100, 10], step: 9e3,   def: 198e3,  bw: 8000 },
+  LW: { name: "Long wave",    min: 10e3,   max: 500e3,  unit: "kHz", dec: 0, mode: "AM",   steps: [9e3, 1e3, 500, 100, 10], step: 9e3,   def: 198e3,  bw: 8000 },
   SW: { name: "Shortwave",    min: 1.711e6, max: 30e6,  unit: "MHz", dec: 3, mode: "AM",   steps: [5e3, 1e3, 10e3, 500, 100, 10], step: 5e3,   def: 9.41e6, bw: 6000 },
   // General coverage: any other frequency the tuner can reach (typed into the frequency box)
-  GEN: { name: "General coverage", min: 100e3, max: 1766e6, unit: "MHz", dec: 3, mode: "NBFM", steps: [5e3, 12.5e3, 25e3, 1e3, 10e3, 100e3, 500, 100, 10], step: 12.5e3, def: 162.025e6, bw: 8000 },
+  GEN: { name: "General coverage", min: 10e3, max: 1766e6, unit: "MHz", dec: 3, mode: "NBFM", steps: [5e3, 12.5e3, 25e3, 1e3, 10e3, 100e3, 500, 100, 10], step: 12.5e3, def: 162.025e6, bw: 8000 },
 };
 const SW_BANDS = [ // international broadcast metre bands, kHz
   ["120 m", 2300, 2495], ["90 m", 3200, 3400], ["75 m", 3900, 4000], ["60 m", 4750, 5060],
@@ -11224,6 +11614,9 @@ const state = {
   sdrcAnt: {},              // SDRconnect: the antenna chosen for each band (when the device has several)
   sdrcHistory: [],          // SDRconnect: the last 5 addresses that connected, most recent first (offered in the address field)
   source: "rtl",            // the radio: "rtl" (an RTL-SDR on USB, the default) or "sdrconnect" (SDRplay's SDRconnect on the network) (from 2.3)
+  dx: false,               // (from 3.3: DX, for weak stations on FM, LW, MW and SW: off to begin with)
+  agcAm: "medium",         // (from 3.3: the AGC speed in AM and SAM: "fast", "medium" (as before) or "slow")
+  tcpAddr: "", tcpHistory: [],   // (from 3.3: source "rtltcp", an RTL-SDR stick on another computer through rtl_tcp and websockify: its address, and the last 5 that worked)
   sdrcAddr: "",             // SDRconnect's address: a PC name or IP address, with :port if not 5454
   vdlOnly: true,            // VDL2: show only the readable messages (from 2.2; from 3.2 ACARS only, without ATN data, and on to start with)
   swHf: null, swHfMode: null,   // the last shortwave frequency and mode (the SW tab returns there from DAB or Air; from 2.2)
@@ -11246,7 +11639,7 @@ const state = {
   rds: true, cwDecode: true, faxAutoSave: false, wheelReverse: false, wheelReverseChosen: false, rdsRegion: "auto", biasTee: false, retuneMute: 0.25, retuneMuteChosen: false, limiter: true, dcBlock: true, samSb: "both", sqDb: 0, meterMode: "dbfs", cal: { hf: -10, vhf: -10 }, calSet: { hf: false, vhf: false },
   stereoMode: "stereo", amStereo: "stereo", sstvSb: "auto", rate: 2048000, scanSel: [], wfRange: 45, wfFloor: 0, wfSpeed: 25, scroll: "mouse",
   // (from 2.5: settings added in 2.5 need a default here, or the loader above skips them and they're lost at a reload)
-  autoDevice: true, v4Park10m: false, sdrcKeepsRate: 0, theme: "amber", sideHidden: false, wfColours: "classic", glow: false,
+  autoDevice: true, v4Park10m: false, sdrcKeepsRate: 0, theme: "amber", sideHidden: false, conSlim: false, wfColours: "classic", glow: false,
 };
 // ---- (from 2.3) safety for saved and imported data, raised by an outside review: a crafted backup could put HTML (and so
 // script) into the page through the log's id, its time, or a memory's station name. Now everything that becomes HTML is
@@ -11496,6 +11889,140 @@ function pcmPlay(o, out) {
     if (o === dab) { dab.bufS = Math.min(3, (dab.bufS || 1) + 1); }
     if (o === dab) diagEv("dab sound ran dry", { times: drm.under, snr: dab.quality && Number.isFinite(dab.quality.snr) ? +dab.quality.snr.toFixed(1) : null, cpu: el.cpuVal.textContent, bufferNowS: dab.bufS }); }
 }
+// ==== DX (from 3.3): getting the most from a weak station, on FM, LW, MW and SW ====
+// What DX radios' chips do (NXP's TEF668x in DX car radios, Silicon Labs' Si47xx), in software, adapting all the time to
+// the station's S/N (smoothed over a second or two), so a strong station is left exactly as it is:
+//  FM: treble cut as the S/N falls (FM's noise is mostly hiss, rising with pitch, so this takes most of it); mono earlier
+//      (stereo costs much S/N); and the IF filter narrowed (to 120 or 100 kHz) when a strong neighbour 100-175 kHz away
+//      reaches into the channel.
+//  AM (LW, MW, SW, in AM and SAM): the filter narrows as the signal weakens and when a neighbour 5-12 kHz away splashes in
+//      (never wider than your own setting); in SAM, set to both sidebands, the side away from a neighbour is taken.
+// Nothing is changed in your settings: DX's filter and sideband are its own, gone when it's off
+const dx = { s: null, ifSet: null, amBw: null, sb: null, sbAt: 0, ifAt: 0, amAt: 0, cut: 0, gain: 1, mono: false, clicks: 0, lpL: null, lpR: null, adj: null, say: "" };
+const dxAmMode = () => { const m = state.modes[state.band]; return (m === "AM" || m === "SAM") && ["LW", "MW", "SW"].includes(state.band); };
+const dxFmMode = () => state.band === "FM" && state.modes.FM === "WBFM";
+const dxActive = () => !!state.dx && running && (dxFmMode() || dxAmMode());
+// (the same lowpass as the radio library's own: a Hamming-windowed sinc, its gain 1)
+function dxLowpass(rate, cut, taps = 151) { taps += (taps + 1) % 2; const r = cut / rate, h = new Float32Array(taps), mid = taps >> 1; let sum = 0;
+  for (let i = 0; i < taps; i++) { let c = i === mid ? 2 * Math.PI * r : Math.sin(2 * Math.PI * r * (i - mid)) / (i - mid); c *= 0.54 - 0.46 * Math.cos(2 * Math.PI * i / (taps - 1)); h[i] = c; sum += c; }
+  for (let i = 0; i < taps; i++) h[i] /= sum; return h; }
+// (a second-order lowpass for the treble cut, one for each channel)
+class DxLp { constructor() { this.fc = 0; this.z1 = 0; this.z2 = 0; }
+  set(fc, fs) { if (Math.abs(fc - this.fc) < this.fc * 0.03) return; this.fc = fc; const w = 2 * Math.PI * Math.min(fc, fs * 0.45) / fs, c = Math.cos(w), al = Math.sin(w) / (2 * Math.SQRT1_2), a0 = 1 + al;
+    this.b0 = (1 - c) / 2 / a0; this.b1 = (1 - c) / a0; this.b2 = this.b0; this.a1 = -2 * c / a0; this.a2 = (1 - al) / a0; }
+  process(x) { let z1 = this.z1, z2 = this.z2; const { b0, b1, b2, a1, a2 } = this;
+    for (let i = 0; i < x.length; i++) { const v = x[i], y = b0 * v + z1; z1 = b1 * v - a1 * y + z2; z2 = b2 * v - a2 * y; x[i] = y; }
+    this.z1 = Math.abs(z1) < 1e-20 ? 0 : z1; this.z2 = Math.abs(z2) < 1e-20 ? 0 : z2; } }
+// (what's beside the station, from the spectrum the S/N was just read from: the power above the noise floor in the bands
+//  inner..outer Hz below and above it, and the station's own within +-own. null when the view doesn't reach)
+function dxSides(f, own, inner, outer, half = 0) {
+  const c = specFreq(); if (c === undefined || !measBuf.length) return null;
+  const N = spectrum.size, binHz = (radio?.getSampleRate?.() || curRate()) / N, h = N / 2, at = hz => Math.round((hz - c) / binHz + h);
+  if (at(f - outer) < 1 || at(f + outer) > N - 1) return null;
+  const smp = [], stepJ = Math.max(1, Math.floor(N / 1024));
+  for (let j = Math.floor(N * 0.05); j < N * 0.95; j += stepJ) smp.push(measBuf[(j + h) % N]);
+  smp.sort((x, y) => x - y); const floor = 10 ** (smp[smp.length >> 1] / 10);
+  const sum = (a, b) => { let s = 0; for (let j = at(a); j <= at(b); j++) s += Math.max(0, 10 ** (measBuf[(j + h) % N] / 10) - 2 * floor); return s; };
+  const sig = sum(f - own, f + own), nb = at(f + own) - at(f - own) + 1;
+  // (and the station's own S/N, from its middle alone: the meter's window can take in a strong neighbour, which made a faint
+  //  station 100 kHz from a strong one read 42 dB, and DX left it alone)
+  // (AM: the two halves of the station's own channel, carrier left out: a station's sidebands match, so what one has more of
+  //  is a neighbour's splash; with the noise in the same width, to tell splash from noise)
+  const inLo = half ? sum(f - half, f - 300) : 0, inHi = half ? sum(f + 300, f + half) : 0, inNoise = half ? floor * (at(f + half) - at(f + 300) + 1) : 0;
+  return { sig, lo: sum(f - outer, f - inner), hi: sum(f + inner, f + outer), snrOwn: 10 * Math.log10(Math.max(sig / (floor * nb), 1e-3)), inLo, inHi, inNoise };
+}
+// (from 3.3: a click smoother for FM's deep fades was tried and taken out: bridging the clicks cost 1.5 dB of SINAD on the
+//  demo's faint station, its own distortion outweighing the clicks it removed)
+// (the FM IF filter, at the stage-1 rate (336 kHz): half its width, in Hz; 75 kHz is the library's own)
+function dxSetIf(half) { const s1 = demodulator?.demod?.stage1; if (!s1?.filter?.setCoefficients) return;
+  if (s1.__dxHalf === half) return; s1.filter.setCoefficients(dxLowpass(s1.outRate || 336000, half, 151)); s1.__dxHalf = half; dx.ifSet = half; }
+const dxLerp = (s, s0, s1, v0, v1) => s <= s0 ? v0 : s >= s1 ? v1 : v0 + (v1 - v0) * (s - s0) / (s1 - s0);
+// (each block: the S/N smoothed, and what DX does with it)
+function dxUpdate(m) {
+  const now = performance.now();
+  if (!dxActive() || !m) {
+    if (dx.ifSet !== null && dx.ifSet !== 75e3) dxSetIf(75e3);
+    if (dx.amBw !== null || dx.sb !== null) { dx.amBw = null; dx.sb = null; applyMode(); }
+    dx.s = null; dx.sAm = null; dx.amAt = 0; dx.gain = 1; dx.cut = 0; dx.mono = false; dx.ifSet = null; dx.say = ""; return; }
+  const f = curFreq(), fmSides = dxFmMode() ? dxSides(f, 30e3, 100e3, 175e3) : null, amOwn = !fmSides ? dxSides(f, 1500, 5000, 12000) : null;
+  // (a station judged by its own middle, as the meter's window can take in a neighbour: a faint FM station 100 kHz from a
+  //  strong one read 42 dB, a faint MW one 5 kHz from a strong one 44. Its middle reads about 6 dB (FM) or 5 dB (AM, the
+  //  carrier) above the meter on a station alone: brought into line. On AM, the lower of the two)
+  const snr = fmSides ? fmSides.snrOwn - 6 : amOwn ? Math.min(snrOf(m), amOwn.snrOwn - 5) : snrOf(m); dx.s = dx.s === null ? snr : dx.s + (snr - dx.s) * 0.05; const s = dx.s;
+  if (dxFmMode()) {
+    const sides = s < 28 ? fmSides : null; dx.adj = sides;
+    // (from 3.3, after a user's report of distortion: the filter narrows only for a strong neighbour, and only to 100-120 kHz.
+    //  Measured on the demo's faint station, a narrower filter alone gained nothing (SINAD -4.7 dB at 150 kHz, -4.8 at 70: above
+    //  FM's threshold the noise after the detector doesn't depend on it), while programme peaks, which need more than 100 kHz,
+    //  were clipped by 70: the distortion heard. The gain is the treble cut's and mono's)
+    let half = 75e3;
+    if (sides && sides.sig > 0) { const worst = Math.max(sides.lo, sides.hi) / sides.sig; if (worst > 1) half = 50e3; else if (worst > 0.25) half = 60e3; }
+    half = Math.round(half / 5e3) * 5e3;
+    const cur = demodulator?.demod?.stage1?.__dxHalf ?? 75e3;
+    if (half !== cur && (Math.abs(half - cur) >= 10e3 || now - dx.ifAt > 1500)) { dxSetIf(half); dx.ifAt = now; }
+    dx.mono = dx.mono ? s < 30 : s < 26;
+    dx.cut = s >= 34 ? 0 : 2500 * Math.pow(15000 / 2500, Math.max(0, s - 6) / 28);
+  } else {
+    const user = state.bws[state.band] || 8000;
+    // (from 3.3, after a user's report that DX sounded shut in and narrow on MW and SW: the filter went down to 3 kHz (1.5 kHz
+    //  of audio). It now narrows only below 20 dB, gently, and never below 5 kHz: 2.5 kHz of audio, as a communications
+    //  receiver's narrow AM filter, still clear for speech. A neighbour's splash takes it to 6 kHz, or 5 kHz for a strong one)
+    // (from 3.3, after a user's recording (648 kHz, fading): the filter changed every few seconds, heard as the treble coming
+    //  and going. AM's S/N reading moves with the speech and the fading, and the filter followed it. Now it's judged on a
+    //  slower reading (about 5 s), in 1 kHz steps, widening only when the station is clearly (4 dB) better than the step
+    //  needs, and changing no more often than every 6 s)
+    if (dx.amF == null || Math.abs(f - dx.amF) > 1000) { dx.sAm = null; dx.amAt = 0; } dx.amF = f;     // (a new station: judged afresh)
+    // (about 5 s by the clock, not by blocks: on a busy computer the blocks come half as often, and the filter was still
+    //  settling 10 s on)
+    const dtA = Math.min(1, Math.max(0, (now - (dx.sAmT || now)) / 1000)); dx.sAmT = now;
+    const sA = dx.sAm = dx.sAm == null ? snr : dx.sAm + (snr - dx.sAm) * (1 - Math.exp(-dtA / 5));
+    const sides = dxSides(f, 1500, 5000, 12000, Math.min(user, dx.amBw ?? user) / 2); dx.adj = sides;
+    const worst = sides && sides.sig > 0 ? Math.max(sides.lo, sides.hi) / sides.sig : 0;
+    const bwFor = (sn, w) => { let b = sn >= 20 ? user : Math.exp(dxLerp(sn, 6, 20, Math.log(5000), Math.log(user)));
+      if (sn < 40) { if (w > 10 ** -1.5) b = Math.min(b, 5000); else if (w > 10 ** -2.5) b = Math.min(b, 6000); }
+      return Math.min(user, Math.max(5000, Math.round(b / 1000) * 1000)); };
+    const cur = dx.amBw ?? user, narrower = bwFor(sA, worst), wider = bwFor(sA - 4, worst * 3);
+    const bw = narrower < cur ? narrower : wider > cur ? wider : cur; const want = bw >= user ? null : bw;
+    let sb = null;
+    if (state.modes[state.band] === "SAM" && (state.samSb || "both") === "both" && sides && sides.sig > 0) {
+      // (one sideband only when a neighbour's splash inside the channel, on one side, clearly outweighs the noise: taking one
+      //  side costs 3 dB (the two add together), so for noise alone, or a splash that only grazes the channel, both stay)
+      const { inLo, inHi, inNoise } = sides, worse = Math.max(inLo, inHi), better = Math.min(inLo, inHi);
+      const splash = worse - better > 2 * inNoise && worse > 3 * Math.max(better, inNoise * 0.25);
+      sb = splash ? (inHi > inLo ? "lower" : "upper") : dx.sb && worse - better > inNoise ? dx.sb : null;
+    }
+    let change = false;
+    if (want !== dx.amBw && now - dx.amAt > (dx.amAt ? 6000 : 0)) { dx.amBw = want; dx.amAt = now; change = true; }
+    if (sb !== dx.sb && now - dx.sbAt > 3000) { dx.sb = sb; dx.sbAt = now; change = true; }
+    if (change) applyMode();
+    dx.mono = false; dx.cut = 0;
+  }
+  // (from 3.3, after a user's report: no soft mute. It eased the volume down as the station weakened, and DX was heard as
+  //  quieter; the treble cut already takes the hiss that made it worth having)
+  const muteDb = 0; dx.gainTarget = 1;
+  const parts = dxFmMode() ? [`filter ${Math.round(2 * (demodulator?.demod?.stage1?.__dxHalf ?? 75e3) / 1e3)} kHz`, dx.mono ? "mono" : "stereo allowed", dx.cut ? `treble cut above ${(dx.cut / 1e3).toFixed(1)} kHz` : "full treble"]
+    : [`filter ${((dx.amBw ?? state.bws[state.band]) / 1e3).toFixed(1)} kHz`, ...(dx.sb ? [`${dx.sb} sideband (away from the neighbour)`] : [])];
+  if (muteDb < -0.5) parts.push(`softened ${muteDb.toFixed(0)} dB`);
+  dx.say = `DX: S/N ${s.toFixed(0)} dB · ` + parts.join(" · ");
+  if (now - (dx.titleAt || 0) > 1000) { dx.titleAt = now; dxRender(); }       // (the key's hover text kept current)
+}
+// (the audio, each block: the treble cut (and a level change, eased in across the block so it never clicks: none now)
+function dxAudio(out) {
+  if (!dxActive() || dx.s === null) { dx.lpL = dx.lpR = null; dx.gain = 1; return; }
+  const fs = demodulator?.player?.sampleRate || 48000, L = out.left, R = out.right, same = R === L;
+  if (dx.cut > 0) { if (!dx.lpL) { dx.lpL = new DxLp(); dx.lpR = new DxLp(); } dx.lpL.set(dx.cut, fs); dx.lpL.process(L);
+    if (!same) { dx.lpR.set(dx.cut, fs); dx.lpR.process(R); } } else { dx.lpL = dx.lpR = null; }
+  const g0 = dx.gain, g1 = dx.gainTarget ?? 1; if (g0 === 1 && g1 === 1) return;
+  const n = L.length; for (let i = 0; i < n; i++) { const g = g0 + (g1 - g0) * (i + 1) / n; L[i] *= g; if (!same) R[i] *= g; } dx.gain = g1;
+}
+function dxRender() { const b = document.getElementById("dxBtn"); if (!b) return;
+  const fits = dxFmMode() || dxAmMode(); b.hidden = !fits; b.classList.toggle("lit", !!state.dx); b.setAttribute("aria-pressed", String(!!state.dx));
+  b.title = (state.dx ? (dx.say || "DX on: it acts as the signal weakens; a strong station is left as it is") : "DX: get the most from a weak station")
+    + "\n" + (dxFmMode() ? "FM: treble cut as it weakens, mono sooner, a narrower filter when a strong neighbour reaches in" : "AM/SAM: narrower filter as it weakens or a neighbour splashes in, the clean sideband in SAM (both)")
+    + "\nClick, or press X, to switch it " + (state.dx ? "off" : "on"); }
+function dxToggle() { state.dx = !state.dx; saveState(); if (!state.dx) dxUpdate(null); dxRender(); render();
+  setStatus(state.dx ? "DX on: as the signal weakens, the hiss and the neighbours are kept down (a strong station is left as it is)" : "DX off");
+  diagEv("dx", { on: !!state.dx, band: state.band, mode: state.modes[state.band] }); }
 function onDemodOutput(out) {
   if (state.modes[state.band] === "DRM") drmPlay(out);
   if (state.modes[state.band] === "DAB") pcmPlay(dab, out);
@@ -11531,6 +12058,7 @@ function onDemodOutput(out) {
   sameFeed(out.left, demodulator?.player?.sampleRate || 48000);          // (from 3.1: SAME alerts on the weather channels)
   const m = channelMeasure(curFreq());
   updateMeasure(m);
+  dxUpdate(m);                                     // (from 3.3: DX, from this block's S/N)
 
   const off = demodulator.getFrequencyOffset();
   for (let i = waiters.length - 1; i >= 0; i--) {
@@ -11554,7 +12082,8 @@ function onDemodOutput(out) {
     if (raw && snr >= 12) { if (g.since === null) g.since = now; } else g.since = null;
     if (!g.on && g.since !== null && now - g.since >= 600) g.on = true;
     if (g.on && (!raw || snr < 8)) { if (g.offSince === null) g.offSince = now; if (now - g.offSince >= 400) g.on = false; } else g.offSince = null;
-    if (out.stereo && !g.on) { const L = out.left, R = out.right; if (R !== L) for (let i = 0; i < L.length; i++) L[i] = (L[i] + R[i]) * 0.5; out.right = L; out.stereo = false; }
+    // (from 3.3: and DX goes to mono sooner)
+    if (out.stereo && (!g.on || (dxActive() && dx.mono))) { const L = out.left, R = out.right; if (R !== L) for (let i = 0; i < L.length; i++) L[i] = (L[i] + R[i]) * 0.5; out.right = L; out.stereo = false; }
   }
 
   // Stereo width: mid/side processing (only when the decoder actually produced stereo)
@@ -11608,6 +12137,7 @@ function onDemodOutput(out) {
     if (out.right !== out.left) out.right.set(out.left);
   } else nrWasOn = false;
 
+  dxAudio(out);                                    // (from 3.3: DX's treble cut)
   // Squelch: a hard gate on the real S/N in dB, like a real radio. With it Open the audio is always on; with a
   // setting, the audio (noise included) stays at full volume until the S/N falls below the setting, and then it
   // cuts off. Plain noise measures about 0 dB, so any setting from about 2-3 dB up cuts the noise, and higher
@@ -11773,8 +12303,9 @@ function renderOvl() {
 // (from 3.0) and each DEVICE remembers its own: the slider means dB on an RTL-SDR stick but the RSP's LNA states through
 // SDRconnect, so a gain set for 12B on one was wrong for the other, and changed it. The stick keeps the keys it always had
 // ("SW:12B"); SDRconnect's have "sdrc:" in front, and until it has one for a band it starts from the stick's (as before)
-const gainDevNow = () => state.source === "sdrconnect" ? "sdrc" : "rtl";
-const gainStoreKey = (k, dev = gainDevNow()) => dev === "sdrc" ? "sdrc:" + k : k;
+const gainDevNow = () => state.source === "sdrconnect" ? "sdrc" : state.source === "rtltcp" ? "tcp" : "rtl";
+// (from 3.3: a stick through rtl_tcp keeps its own too ("tcp:"), most likely another stick, with another aerial, elsewhere)
+const gainStoreKey = (k, dev = gainDevNow()) => dev === "sdrc" ? "sdrc:" + k : dev === "tcp" ? "tcp:" + k : k;
 const gainFor = k => state.bandGain[gainStoreKey(k)] ?? state.bandGain[k] ?? state.gainDefault;
 let gainKey = "", gainDev = "";
 const bandKeyNow = () => state.band === "SW" && state.swBand !== null && SW_BANDS[state.swBand] ? "SW:" + SW_BANDS[state.swBand][0] : state.band;
@@ -12194,8 +12725,10 @@ class SmartNotch {
     const w = 2 * Math.PI * n.f / this.fs, al = Math.sin(w) / (2 * 30), a0 = 1 + al, c = Math.cos(w);
     n.b0 = 1 / a0; n.b1 = -2 * c / a0; n.b2 = 1 / a0; n.a1 = -2 * c / a0; n.a2 = (1 - al) / a0;
   }
-  add(f) { if (this.notches.length >= 3) this.notches.shift(); const n = { f, x1: 0, x2: 0, y1: 0, y2: 0 }; this.coeffs(n); this.notches.push(n); return n; }
-  move(n, f) { n.f = Math.max(80, Math.min(4500, f)); this.coeffs(n); }
+  add(f) { if (this.notches.length >= 3) this.notches.shift(); const n = { f: Math.max(80, Math.min(5000, f)), x1: 0, x2: 0, y1: 0, y2: 0 }; this.coeffs(n); this.notches.push(n); return n; }
+  // (from 3.3: up to 5 kHz, the strip's right-hand end. It stopped at 4.5 kHz, so a notch dropped further right jumped back
+  //  as soon as the pointer moved, a user found: "it won't let me place one all the way to the right")
+  move(n, f) { n.f = Math.max(80, Math.min(5000, f)); this.coeffs(n); }
   process(x, fs) {
     if (fs !== this.fs) { this.fs = fs; this.notches.forEach(n => this.coeffs(n)); }
     const R = this.ring, L = R.length; let p = this.pos;
@@ -12234,13 +12767,15 @@ class SmartNotch {
   // glides about; a held musical note rarely lasts that long; a heterodyne whine goes on for minutes.
   find(near = null) {
     const { avg, frames, bin } = this.spectrum(this.recent(Math.min(this.ring.length, Math.round(this.fs * 3))));
-    const lo = Math.max(3, Math.round(120 / bin)), hi = Math.min(avg.length - 4, Math.round(4300 / bin)), found = [];
+    const lo = Math.max(3, Math.round(120 / bin)), hi = Math.min(avg.length - 7, Math.round(5000 / bin)), found = [];
     const prom = (d, j) => { const side = [d[j - 4], d[j - 5], d[j - 6], d[j + 4], d[j + 5], d[j + 6]].sort((a, b) => a - b); return d[j] - side[2]; };
     for (let j = lo; j <= hi; j++) {
       if (!(avg[j] >= avg[j - 1] && avg[j] >= avg[j + 1])) continue;
-      if (prom(avg, j) < 12) continue;
+      // (from 3.3: 10 dB above its surroundings, in 75% of the slices (was 12 dB, 85%): on a fading station a whistle dips
+      //  with the carrier, and Whine found nothing; the key is only pressed when a whine is heard, so it can be readier)
+      if (prom(avg, j) < 10) continue;
       let hits = 0; for (const d of frames) { const m = Math.max(d[j - 1], d[j], d[j + 1]); if (m - Math.min(...[d[j - 5], d[j + 5], d[j - 6], d[j + 6]]) >= 10) hits++; }
-      if (hits < frames.length * 0.85) continue;
+      if (hits < frames.length * 0.75) continue;
       const a = avg[j - 1], b = avg[j], c = avg[j + 1], off = (a - c) / (2 * (a - 2 * b + c) || 1);   // (parabolic: between bins)
       found.push({ f: (j + Math.max(-0.5, Math.min(0.5, off))) * bin, prom: prom(avg, j) });
     }
@@ -12266,14 +12801,23 @@ class SmartNotch {
 const smartNotch = new SmartNotch();
 let snFreq = null, snMode = null;
 const snOk = () => { const m = state.modes[state.band]; return m === "AM" || m === "SAM" || m === "USB" || m === "LSB"; };
+// (from 3.3: the answer is shown on the Whine key itself for a few seconds, as well as in the status line: a user found
+//  that the key "never seems to do anything" when there was no whine to find, as the status line is easily missed)
+let snSayT = 0;
+function snSay(txt, cls) { const b = el.whineBtn; clearTimeout(snSayT); b.textContent = txt; b.classList.remove("snok", "snnone"); if (cls) b.classList.add(cls);
+  snSayT = setTimeout(() => { b.textContent = "Whine"; b.classList.remove("snok", "snnone"); }, 3000); }
 function snFind() {
-  if (!running || !snOk()) { setStatus("The smart notch works in AM, SAM, USB and LSB", true); return; }
+  if (!running) { setStatus("Switch the radio on first", true); snSay("Radio off", "snnone"); return; }
+  if (!snOk()) { setStatus("The smart notch works in AM, SAM, USB and LSB", true); snSay("AM/SSB only", "snnone"); return; }
   const got = smartNotch.find();
-  if (!got.length) { setStatus(smartNotch.hum ? `That's mains hum (${smartNotch.hum} Hz): use the Hum ${smartNotch.hum} Hz button in Audio & gain` : "No steady whine found in the audio", true); return; }
+  if (!got.length) {
+    const anfOn = noiseFiltersOn() && state.anf[state.band];
+    setStatus(smartNotch.hum ? `That's mains hum (${smartNotch.hum} Hz): use the Hum ${smartNotch.hum} Hz button in Audio & gain` : anfOn ? "No steady whine found (Whistles is on, and takes out steady tones by itself)" : "No steady whine found in the audio: if one comes and goes, click the strip where it shows to notch it", true);
+    snSay(smartNotch.hum ? `Hum ${smartNotch.hum}` : "None found", "snnone"); return; }
   const w = got[0], dup = smartNotch.notches.find(n => Math.abs(n.f - w.f) < 25);
-  if (dup) { setStatus(`Already notched at ${Math.round(dup.f)} Hz`); return; }
+  if (dup) { setStatus(`Already notched at ${Math.round(dup.f)} Hz`); snSay(`${Math.round(dup.f)} Hz`, "snok"); return; }
   smartNotch.add(w.f); snFreq = curFreq(); snMode = state.modes[state.band]; renderSmartNotch();
-  setStatus(`Whine notched at ${Math.round(w.f)} Hz audio: if it's not quite gone, drag its line in Audio & gain`);
+  setStatus(`Whine notched at ${Math.round(w.f)} Hz audio: if it's not quite gone, drag its line in Audio & gain`); snSay(`${Math.round(w.f)} Hz`, "snok");
 }
 function snClear(quiet) { smartNotch.reset(); renderSmartNotch(); if (!quiet) setStatus("Smart notches cleared"); }
 window.__bandDb = (lo, hi) => { const { avg, bin } = smartNotch.spectrum(smartNotch.recent(Math.round(smartNotch.fs * 2))); let t = 0; for (let k = Math.round(lo / bin); k <= Math.round(hi / bin); k++) t += Math.pow(10, avg[k] / 10); return 10 * Math.log10(t + 1e-20); };   // (tests)
@@ -13100,10 +13644,14 @@ function renderRds(now) {
   el.rdsStat.textContent = stale ? "RDS: signal lost (showing the last received)" : `RDS: locked · ${Math.round(rds.quality() * 100)}% good`;
   el.rdsBox.classList.toggle("stale", stale);
   el.rdsBox.title = stale ? "RDS signal lost for now: showing the last information received" : "";
-  el.rdsPs.textContent = rds.name();
+  // (from 3.3: the ID first, where the name will be, until any of the name has come: on a weak station it's often all there
+  //  is for a while, and it identifies the station. FM DXers go by it)
+  { const named = I.psKnown.some(Boolean); el.rdsPs.textContent = named || I.pi === null ? rds.name() : "PI " + I.pi.toString(16).toUpperCase().padStart(4, "0");
+    el.rdsPs.classList.toggle("pionly", !named && I.pi !== null); el.rdsPs.title = !named && I.pi !== null ? "The station's RDS identity code (PI): its name will follow when enough of it has been received" : ""; }
   el.rdsPty.textContent = I.pty ? RDS_PTY[rdsRegion()][I.pty] : "";
   el.rdsRt.textContent = rds.text();
   el.rdsPi.textContent = I.pi !== null ? "PI " + I.pi.toString(16).toUpperCase().padStart(4, "0") : "PI ----";
+  el.rdsPi.title = I.pi !== null ? "The station's RDS identity code (PI)" : "";
   el.rdsTp.classList.toggle("on", I.tp); el.rdsTa.classList.toggle("on", I.ta);
   el.rdsTp.title = "Traffic programme"; el.rdsTa.title = "Traffic announcement now";
   if (I.ct) { const t = new Date(I.ct.utc.getTime()); el.rdsCt.textContent = t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); el.rdsCt.title = "Clock time sent by the station"; }
@@ -13662,7 +14210,7 @@ async function panExit(tuneTo = null) {
   clearWaterfall(); lastView = null; hwCenter = null;
   if (tuneTo !== null && jumpTo(tuneTo)) {               // jumpTo retunes (and picks the band and mode)
     if (!exactModes()) { const g = snap(curFreq()); if (g !== curFreq()) tune(g); }     // AM/FM: onto the channel grid
-    setStatus(`Tuned from the panorama: ${fmt(curFreq(), band(), state.steps[state.band])} ${unitOf(curFreq())}`);
+    setStatus(`Tuned from the panorama: ${fmt(curFreq(), band(), stepNow())} ${unitOf(curFreq())}`);
     return;
   }
   retune(curFreq()); render(); setStatus("Back from panorama");
@@ -13703,6 +14251,9 @@ function sdrcPanSet(on) {
   diagEv("panorama", { net: true, on, rate: to });
 }
 function panAvail() { const net = state.source === "sdrconnect" && !window.__sdrDemo; el.panBtn.disabled = false; el.panBtn.dataset.netwhy = "";
+  // (from 3.3: not through rtl_tcp: Panorama hops the stick across the band, and every hop would wait for the network)
+  if (state.source === "rtltcp" && !window.__sdrDemo) { if (pan.on) panExit(); el.panBtn.disabled = true; el.panBtn.dataset.netwhy = "rtltcp";
+    if (!el.panBtn.dataset.title0) el.panBtn.dataset.title0 = el.panBtn.title; el.panBtn.title = "Panorama needs the stick on this computer's USB: through rtl_tcp every hop across the band would wait for the network"; return; }
   if (net) { if (!el.panBtn.dataset.title0) el.panBtn.dataset.title0 = el.panBtn.title; el.panBtn.title = PAN_NET_TIP; if (pan.on) panExit(); }
   else { if (sdrcPan.on) { sdrcPan.on = false; el.panBtn.classList.remove("lit"); el.panBtn.setAttribute("aria-pressed", "false"); }
     if (el.panBtn.dataset.title0) { el.panBtn.title = el.panBtn.dataset.title0; delete el.panBtn.dataset.title0; } } }
@@ -14869,11 +15420,11 @@ function modeObject() {
   const fax = ["FAX", "RTTY", "NAVTEX", "DSC", "PSK31", "HELL"].includes(state.modes[state.band]);   // (all: USB, 3 kHz)
   const cfg = modeParameters(getMode(fax ? "USB" : state.modes[state.band]));
   if (fax) { cfg.setBandwidth(3000); return cfg.mode; }
-  if (cfg.mode.scheme === "AM" || cfg.mode.scheme === "SAM") cfg.setBandwidth(state.bws[state.band]);
+  if (cfg.mode.scheme === "AM" || cfg.mode.scheme === "SAM") cfg.setBandwidth(dx.amBw && dxActive() ? Math.min(dx.amBw, state.bws[state.band]) : state.bws[state.band]);   // (from 3.3: narrower with DX)
   if (isSSB(cfg.mode.scheme)) cfg.setBandwidth(ssbEdges()[1]);
   if (cfg.mode.scheme === "CW") cfg.setBandwidth(state.cwBw[state.band] || 250);
   if (cfg.hasStereo()) cfg.setStereo(state.stereoMode !== "mono");
-  return cfg.mode.scheme === "SAM" ? { ...cfg.mode, sideband: state.samSb } : cfg.mode;
+  return cfg.mode.scheme === "SAM" ? { ...cfg.mode, sideband: dx.sb && dxActive() && (state.samSb || "both") === "both" ? dx.sb : state.samSb } : cfg.mode;
 }
 // Where to tune inside the box: a hand-drawn box is rarely centred (a waterfall pixel can be ~230 Hz,
 // wider than a CW filter), so look at the stored signal. CW/AM/FM: the strongest carrier, to a few Hz.
@@ -15242,7 +15793,7 @@ async function rpRefresh() {                     // (re)demodulate the selection
   const ageOf = s => { const r = rows.find(x => x.s <= s); return r ? Math.round((now - r.t) / 1000) : 0; };
   const rdsBit = rp.rds && rp.cfg.mode === "WBFM" ? (() => { const n = rp.rds.name(), t = rp.rds.text(); return /[^·\s]/.test(n) ? ` · RDS ${n.trim()}${t ? `: ${t.slice(0, 48)}` : ""}` : ""; })() : "";
   queueMicrotask(() => { if (rdsBit && !el.rpInfo.textContent.includes(" · RDS ")) el.rpInfo.textContent += rdsBit; });
-  el.rpInfo.textContent = `${fmt(rp.fTune, band(), state.steps[state.band])} ${unitOf(rp.fTune)} · ${rpModeLabel(rp.cfg)} · ${rp.dur.toFixed(1)} s, from −${ageOf(sel.s0)} s`;
+  el.rpInfo.textContent = `${fmt(rp.fTune, band(), stepNow())} ${unitOf(rp.fTune)} · ${rpModeLabel(rp.cfg)} · ${rp.dur.toFixed(1)} s, from −${ageOf(sel.s0)} s`;
   rpDraw();
   if (rp.cfg.mode === "DRM") rpDrmRead(sel, my);
   if (rp.resumeAfter || rp.wantPlay) { rp.resumeAfter = false; rp.wantPlay = false; rpStartAudio(); }   // (or Play pressed while preparing)
@@ -15453,7 +16004,7 @@ function createRadio() {
 // stick was lost (see radioLost): the old object can't be reused, so it's dropped and this makes a new one.
 let radioSink = null;
 function attachRadio() {
-  const me = radio = new Radio(window.__sdrTestProvider ?? (state.source === "sdrconnect" ? sdrConnectProvider() : new RtlProvider()), radioSink);
+  const me = radio = new Radio(window.__sdrTestProvider ?? (state.source === "sdrconnect" ? sdrConnectProvider() : state.source === "rtltcp" ? rtlTcpProvider() : new RtlProvider()), radioSink);
   me.addEventListener("radio", e => {
     if (me !== radio) return;                     // a dropped Radio (lost stick): ignore whatever it still says
     const d = e.detail;
@@ -15650,7 +16201,7 @@ function planCenter0(f, centre = false) {
   // so the stick's spike there does no harm; to one side, part of the multiplex would fall outside)
   if (state.modes[state.band] === "DAB") return { center: Math.round(f), kind: "dab" };
   // DC spike goes between broadcast channels: use the channel spacing, not a fine SSB step
-  const span = bandViewSpan(), half = usableHalf(), st = state.steps[state.band] >= 5000 ? state.steps[state.band] : BANDS[state.band].step;
+  const span = bandViewSpan(), half = usableHalf(), st = stepNow() >= 5000 ? stepNow() : BANDS[state.band].step;
   // (from 2.4, after a user's report of noise on CB with a stick (not through SDRconnect): CB's channels are only 10 kHz
   //  apart, so "between channels" was 5 kHz from one: opening CB US or Europe put the stick's centre, and its spike, 5 kHz
   //  above channel 19, inside an FM channel's passband. CB's bands are narrow, so the stick parks 100 kHz below the band
@@ -15730,7 +16281,9 @@ function range() {
 // the band plus the margin around it, since broadcasters often sit just outside the official
 // edges (31 m activity runs roughly 9.25-9.99 MHz). Elsewhere it's the band itself.
 function tuneSpan() {
-  if (bandViewSpan() && hwKind === "band") { const v = currentView(); return [v.lo, v.hi]; }
+  // (from 3.3: never below the tuner's 10 kHz, now the long-wave view reaches down to it: its margin went to 0 Hz and below,
+  //  and a step down from 17.2 kHz went to 9 kHz, then 0)
+  if (bandViewSpan() && hwKind === "band") { const v = currentView(); return [Math.max(v.lo, BANDS.GEN.min), v.hi]; }
   return range();
 }
 // wrap = true for seek (goes round to the other end), false for steps (stop at the edge)
@@ -15798,14 +16351,16 @@ function tune(hz, centre = false) {
   hz = Math.round(hz);
   lastDir = hz >= curFreq() ? 1 : -1;
   state.freqs[state.band] = hz;
-  if (state.band === "SW" && state.swBand !== null) { const [lo, hi] = tuneSpan(); if (hz < lo - 1 || hz > hi + 1) state.swBand = null; }
+  // (from 3.3: off the key's range, the key that holds the new frequency is found in render(), from its own group first,
+  //  as for a typed frequency: 40 m to 14.074 MHz lands on 20 m. Before, the key was dropped here, before render() could
+  //  look, so the Ham tab went back to the band you'd left, not the one you were on)
   render(); saveState();
   return retune(hz, centre);
 }
 function step(dir) {
   if (pausedBlock()) return;
   cancelSeek();
-  const f = curFreq(), n = nextChannel(f, dir, state.steps[state.band], tuneSpan(), false);
+  const f = curFreq(), n = nextChannel(f, dir, stepNow(), tuneSpan(), false);
   if (n === f || (dir > 0 ? n < f : n > f)) { setStatus(isPMR() ? (dir > 0 ? "Channel 16 is the top PMR446 channel" : "Channel 1 is the bottom PMR446 channel") : dir > 0 ? "Top of the view" : "Bottom of the view"); return; }
   tune(n);
 }
@@ -15822,7 +16377,7 @@ async function seek(dir) {
   // (from 3.1: wideband FM, the band plan's own channels (100 kHz, or the Americas' 200), whatever tuning step is set: with
   //  200 kHz steps on a 100 kHz band, seek from 99.0 visited 99.2 and 99.4 and could pass a weak station on 99.3 by)
   const st = state.modes[state.band] === "WBFM" && state.band === "FM" ? (FM_PLANS[fmPlanKey()] || FM_PLANS.world).step
-    : state.steps[state.band] >= 1000 ? state.steps[state.band] : BANDS[state.band].step, r = tuneSpan();
+    : stepNow() >= 1000 ? stepNow() : BANDS[state.band].step, r = tuneSpan();
   const maxSteps = Math.ceil((r[1] - r[0]) / st) + 1;
   let f = curFreq();
   // (from 3.1) where seek started: a find whose station turns out to be this one (its centre or carrier back here, or behind),
@@ -15835,7 +16390,8 @@ async function seek(dir) {
   //  more; a step within the view (no retune) and a USB stick don't wait
   let lastCentre = null;
   const settleMs = c => { const moved = lastCentre !== null && c !== lastCentre; lastCentre = c;
-    if (state.source !== "sdrconnect" || !moved) return 0;
+    if ((state.source !== "sdrconnect" && state.source !== "rtltcp") || !moved) return 0;
+    if (state.source === "rtltcp") return 250 + tcpSettleMs(tcp.want.rate) + Math.round(1000 * Math.max(0, (tcp.w - tcp.r) >> 1) / (tcp.want.rate || radio?.getSampleRate?.() || 2048000));     // (from 3.3)
     return 250 + Math.round(1000 * Math.max(0, sdrc.w - sdrc.r) / (sdrc.want.rate || radio?.getSampleRate?.() || 2048000)); };
   lastCentre = retune(f).center;
   for (let i = 0; i < maxSteps; i++) {
@@ -15857,12 +16413,12 @@ async function seek(dir) {
       // (read too soon, through a network, the centre once sent seek back and forth, and past the station)
       const fm = state.modes[state.band] === "WBFM", am = state.modes[state.band] === "AM" || state.modes[state.band] === "SAM";
       if (fm || am) {
-        const P = FM_PLANS[fmPlanKey()] || FM_PLANS.world, rs = fm ? P.step : st, settle = state.source === "sdrconnect" ? 5 : 3;
+        const P = FM_PLANS[fmPlanKey()] || FM_PLANS.world, rs = fm ? P.step : st, settle = state.source === "sdrconnect" || state.source === "rtltcp" ? 5 : 3;
         const onRaster = c => { let g = fm ? Math.round(P.min + Math.round((c - P.min) / rs) * rs) : Math.round(c / rs) * rs; return Math.min(r[1], Math.max(r[0], g)); };
         // (from 3.1, through SDRconnect: at least 0.6 s and the network reserve before a find's centre is read, every time, not
         //  only when the hardware's centre has moved. Its spectrum (in Lite mode the server's own) can still show the view
         //  from before, the station seek came from, and seek took the find for that one and went on past it)
-        const net = state.source === "sdrconnect", netWait = () => 600 + Math.round(1000 * Math.max(0, sdrc.w - sdrc.r) / (sdrc.want.rate || radio?.getSampleRate?.() || 2048000));
+        const net = state.source === "sdrconnect" || state.source === "rtltcp", netWait = () => state.source === "rtltcp" ? 600 + tcpSettleMs(tcp.want.rate) + Math.round(1000 * Math.max(0, (tcp.w - tcp.r) >> 1) / (tcp.want.rate || radio?.getSampleRate?.() || 2048000)) : 600 + Math.round(1000 * Math.max(0, sdrc.w - sdrc.r) / (sdrc.want.rate || radio?.getSampleRate?.() || 2048000));
         const centreAt = async ff => { const p2 = retune(ff), w0 = settleMs(p2.center); const c = await measureCentreAt(p2.center, p2.offset, () => fm ? wideCentre(ff) : carrierNear(ff, st * 1.2), settle, 3, 3000, net ? Math.max(w0, netWait()) : w0); return token !== seekToken ? undefined : c; };
         let c = await centreAt(f); if (c === undefined) return;
         let g = c === null ? f : onRaster(c);
@@ -16064,7 +16620,7 @@ async function scanStop({ quiet = false } = {}) {
   try { if (radio) await libChangeBps(NORMAL_BPS); await ensureRate(); } catch (e) { console.warn("Scan: restore problem", e); }
   if (!running) return;
   hwCenter = null; retune(curFreq()); clearWaterfall(); render(); saveState();
-  if (!quiet) setStatus(`Scan stopped on ${fmt(curFreq(), band(), state.steps[state.band])} ${unitOf(curFreq())}`);
+  if (!quiet) setStatus(`Scan stopped on ${fmt(curFreq(), band(), stepNow())} ${unitOf(curFreq())}`);
 }
 async function scanLoop(token) {
   if (scan.running) return;
@@ -16162,7 +16718,7 @@ function stepChoices() {
         : isAirChip() && (m === "AM" || m === "SAM") ? [AIR_CH, 25e3]
         : fineStep(m) ? [10, 100, 500, 1e3]
         : state.band === "MW" ? [1e3, 9e3, 10e3] : state.band === "LW" ? [1e3, 9e3, 500] : [1e3, 5e3, 10e3];
-  const cur = state.steps[state.band];
+  const cur = stepNow();
   if (!c.includes(cur)) c = [...c, cur].sort((a, b) => a - b);
   return c;
 }
@@ -16210,14 +16766,27 @@ function setStatus(t, bad = false) {
   scrollStatus();
 }
 if (window.ResizeObserver) new ResizeObserver(() => scrollStatus()).observe(el.statusText.parentElement);
+// (from 3.3) long wave below its broadcast band (148.5 kHz): the VLF and LF stations aren't on the broadcasters' 9 kHz
+//  channels, so there the 9 kHz step becomes 100 Hz, and a click, a step or a mode change no longer pulls the frequency onto
+//  a 9 kHz channel (from 17.2 kHz a step went to 18, a click on 23.4 kHz landed on 18 or 27, AM moved it to 17.0). Back in
+//  the broadcast band, the 9 kHz step returns. A step chosen by hand (1 kHz, 500 Hz) is left alone
+// (from 3.3: below long wave's broadcast band (148 kHz) its 9 kHz channel step works as 100 Hz, for SAQ, DCF77 and the like.
+//  It's worked out each time, and the setting itself left alone: it was changed to 100 Hz and back, and a full self-test on
+//  Windows found it left at 100 Hz on 198 kHz, the way back lost on the way through CW's own step)
+function stepNow() { const st = state.steps[state.band]; return state.band === "LW" && st === 9e3 && curFreq() < 148e3 ? 100 : st; }
+function lwStepFit() {
+  // (and CW's and SSB's memory of the step before them: a 3.3 test build left 100 Hz there, put back on leaving CW on 198 kHz)
+  if (!state.lwFix33) { state.lwFix33 = true; if (state.ssbPrevStep && state.ssbPrevStep.LW === 100) state.ssbPrevStep.LW = 9e3; }
+  if (state.lwStepWas) { if (state.steps.LW === 100) state.steps.LW = state.lwStepWas; delete state.lwStepWas; } }      // (a 3.3 test build's setting put back)
 function render() {
+  lwStepFit();
   liteGuard(); spanRender();
   // (from 2.4, after a user's report: the demo has no stick to say when direct sampling is in use, so DS never lit there.
   //  It lights now as a stick's would: the setting on (Q or I branch), no upconverter, and tuned below 24 MHz)
   if (window.__sdrDemo && el.dsBadge) el.dsBadge.classList.toggle("on", running && String(state.ds) !== "0" && (state.conv || "off") === "off" && curFreq() < 24e6);
   zoomFollowBand();                          // a different band starts at the full view
   const b = band(), f = curFreq();
-  el.freqDisplay.textContent = fmt(f, b, state.steps[state.band]);
+  el.freqDisplay.textContent = fmt(f, b, stepNow());
   el.freqUnit.textContent = unitOf(f);
   const sw = state.band === "SW" && state.swBand !== null ? chipName(state.swBand) : null;
   const inIdx = state.band === "SW" && !sw ? SW_BANDS.findIndex(([, lo, hi]) => f >= lo * 1e3 && f <= hi * 1e3) : -1;
@@ -16227,13 +16796,15 @@ function render() {
   const [lo, hi] = range();
   el.rangeText.textContent = `${fmt(lo, b)}–${fmt(hi, b)} ${b.unit}`;
   el.modeBadge.textContent = auto.busy ? "AUTO…" : modeLabel();
-  el.stepBadge.textContent = "±" + stepShort(state.steps[state.band]);
-  el.stepBadge.title = `Tuning step ${stepTxt(state.steps[state.band])}. Click for the next: ${stepChoices().map(stepTxt).join(", ")}.`;
+  el.stepBadge.textContent = "±" + stepShort(stepNow());
+  dxRender();
+  el.stepBadge.title = `Tuning step ${stepTxt(stepNow())}. Click for the next: ${stepChoices().map(stepTxt).join(", ")}.`;
   { const m = state.modes[state.band], am = m === "AM" || m === "SAM", cw = m === "CW";
     el.bwBadge.hidden = !(am || cw || isSSB(m) || m === "FAX" || m === "RTTY" || m === "NAVTEX" || m === "DSC" || m === "PSK31" || m === "HELL" || (m === "SSTV" && curFreq() < 30e6));
     const sw = (state.ssbBw[state.band] || SSB_BW) / 1e3;
     el.bwBadge.textContent = am ? `${state.bws[state.band] / 1e3}k` : cw ? `${state.cwBw[state.band]}` : ["FAX", "RTTY", "NAVTEX", "DSC", "SSTV", "PSK31", "HELL"].includes(m) ? "3k" : `${+sw.toFixed(1)}k`;
     el.bwBadge.classList.toggle("fixed", !am && !cw && !isSSB(m));
+    if (am && dxActive() && dx.amBw && dx.amBw < state.bws[state.band]) el.bwBadge.textContent = `${+(dx.amBw / 1e3).toFixed(1)}k`;     // (from 3.3: DX's narrower filter shown)
     el.bwBadge.title = am ? `Filter ${state.bws[state.band] / 1e3} kHz wide (audio up to ${state.bws[state.band] / 2e3} kHz). Click for the next width: 4, 6, 8, 10, 15 kHz.`
                           : cw ? `CW filter ${state.cwBw[state.band]} Hz wide. Click for the next width: 100, 250, 500, 1000 Hz.`
                           : ["FAX", "RTTY", "NAVTEX", "DSC", "SSTV", "PSK31", "HELL"].includes(m) ? `${m}: USB with a fixed 3 kHz filter.`
@@ -16303,8 +16874,8 @@ function render() {
   el.bwSel.value = String(state.bws[state.band]);
   { const opts = [...new Set([...stepChoices(), ...b.steps])].sort((x, y) => x - y);
     el.stepSel.innerHTML = opts.map(s => `<option value="${s}">${stepTxt(s)}</option>`).join(""); }
-  el.stepSel.value = String(state.steps[state.band]);
-  $("stepLblD").textContent = $("stepLblU").textContent = stepTxt(state.steps[state.band]);
+  el.stepSel.value = String(stepNow());
+  $("stepLblD").textContent = $("stepLblU").textContent = stepTxt(stepNow());
   renderStereo(); renderNoise(); renderLevels(); renderDemo(); renderIdentify();
   if (!scan.mode && (storing || el.memGrid.querySelector(".lit") || loadMems().some(m => m && m.band === state.band && m.freqHz === f))) renderMems();     // (not while scanning: rebuilding the buttons on every hop swallowed taps)
   el.bandSum.textContent = state.band === "SW" && state.swBand !== null ? chipName(state.swBand) : state.band === "SW" ? "SW free" : state.band === "GEN" ? "General" : state.band;
@@ -16493,8 +17064,19 @@ function renderStereo() {                      // (the mode row, and the Stereo 
   el.modeCap.textContent = cap; el.modeCap.title = tip;
   renderAgc(); renderSmartNotch();
 }
+// (from 3.3) AGC speed in AM and SAM too: both follow the carrier's level (AM in its envelope detector, SAM in its own
+//  loop), over 0.5 s; Fast follows over 0.1 s, so the volume stays even through quick fades (and the noise comes up in a deep
+//  one); Slow over 2 s, so a deep fade dips rather than pumping the noise up. Kept apart from SSB's (state.agcAm)
+const AGC_AM_TC = { fast: 0.1, medium: 0.5, slow: 2 };
+const agcDecay = (rate, tc) => 1 - Math.exp(-1 / (rate * tc));
+function agcAmApply(d) {
+  const tc = AGC_AM_TC[state.agcAm || "medium"] ?? 0.5;
+  if (d?.demodulator && "carrierAmplitude" in d.demodulator && "alpha" in d.demodulator && d.outRate) { if (d.demodulator.__tc !== tc) { d.demodulator.alpha = agcDecay(d.outRate, tc); d.demodulator.__tc = tc; } }
+  else if (d && typeof d.agc === "number" && typeof d.agcA === "number" && d.outRate) { if (d.__tc !== tc) { d.agcA = agcDecay(d.outRate, tc); d.__tc = tc; } }
+}
 // AGC speed (SSB, CW): the library's AGC holds the gain for "sampleRate" samples (1 s) after a peak, then recovers
 function agcSpeedApply(d) {
+  agcAmApply(d);
   if (!d || !d.agc || typeof d.agc !== "object" || !("alpha" in d.agc)) return;
   const g = d.agc, sp = state.agcSpeed || "slow";
   if (g.__sr0 === undefined) { g.__sr0 = g.sampleRate; g.__alpha0 = g.alpha; }
@@ -16507,7 +17089,9 @@ function agcSpeedApply(d) {
 // the strip covers the audio you're hearing: half the filter width in AM/SAM, the filter width in SSB
 // (and always far enough to include every notch: a whine just past the filter's edge is only partly cut, so still heard)
 function snMax() { const m = state.modes[state.band], w = m === "USB" || m === "LSB" ? (state.ssbBw[state.band] || 2400) + 200 : (state.bws[state.band] || 6000) / 2;
-  return Math.max(2500, Math.min(5000, Math.ceil(Math.max(w, ...smartNotch.notches.map(n => n.f + 300)) / 500) * 500)); }
+  // (from 3.3: a notch only widens the strip if it lies beyond it: it widened for one within 300 Hz of the right-hand end,
+  //  so the scale changed under the pointer as a notch was dropped there)
+  return Math.max(2500, Math.min(5000, Math.ceil(Math.max(w, ...smartNotch.notches.map(n => n.f)) / 500) * 500)); }
 let snDrawAt = 0, snDrag = null, snSoon = 0, snHover = null, snHinted = false;
 const snCache = { avg: null, bin: 1, top: 0 }, audioFoldEl = document.getElementById("audioFold");
 function renderSmartNotchSoon() { clearTimeout(snSoon); snSoon = setTimeout(renderSmartNotch, 0); }
@@ -16543,9 +17127,13 @@ function snSnap(f) {
   return (bj + Math.max(-0.5, Math.min(0.5, off))) * c.bin;
 }
 function renderAgc() {
-  const m = state.modes[state.band], on = m === "USB" || m === "LSB" || m === "CW";
-  el.agcField.hidden = !on;
-  if (on) for (const b of el.agcSeg.children) b.classList.toggle("lit", b.dataset.agc === (state.agcSpeed || "slow"));
+  const m = state.modes[state.band], am = m === "AM" || m === "SAM", on = am || m === "USB" || m === "LSB" || m === "CW";
+  el.agcField.hidden = !on; if (!on) return;
+  const cur = am ? (state.agcAm || "medium") : (state.agcSpeed || "slow");
+  for (const b of el.agcSeg.children) { b.classList.toggle("lit", b.dataset.agc === cur);
+    b.title = am ? { slow: "Slow: follows the carrier over 2 s: a deep fade dips, rather than bringing the noise up (good on a noisy band)", medium: "Medium: follows the carrier over half a second (the usual)", fast: "Fast: follows the carrier over 0.1 s: the volume stays even through quick fades (the noise comes up in a deep one)" }[b.dataset.agc]
+      : { slow: "Slow: holds the gain about a second after a loud moment, then recovers gently (the usual setting for SSB voice)", medium: "Medium: holds half a second, recovers in about a second", fast: "Fast: follows quickly (CW, and fast-changing signals); can 'pump' on voice" }[b.dataset.agc]; }
+  const sm = el.agcField.querySelector("small"); if (sm) sm.textContent = am ? "How quickly the volume follows the station's carrier through fading, in AM and SAM (kept apart from SSB's)." : "How quickly the volume recovers after a loud moment, in SSB and CW.";
 }
 // one way to choose a mode, whether from the row, More, or the badge's menu
 function chooseMode(key) {
@@ -16666,7 +17254,7 @@ function renderLevels() {
   el.volOut.textContent = state.volume;
   el.sqOut.textContent = state.sqDb > 0 ? `${state.sqDb} dB` : "Open";
   el.gainOut.textContent = dsActive ? "DS" : state.gainAuto ? "Auto" : `${Number(state.gain).toFixed(1)}`;
-  el.gainOut.title = state.gainAuto ? "Automatic gain (one setting for all bands)" : `RF gain for ${gainKeyName(gainKey || bandKeyNow())}${state.source === "sdrconnect" ? " on SDRconnect" : ""}: each band remembers its own, for each device`;
+  el.gainOut.title = state.gainAuto ? "Automatic gain (one setting for all bands)" : `RF gain for ${gainKeyName(gainKey || bandKeyNow())}${state.source === "sdrconnect" ? " on SDRconnect" : state.source === "rtltcp" ? " through rtl_tcp" : ""}: each band remembers its own, for each device`;
   el.gainSlider.disabled = state.gainAuto || dsActive;
   el.gainNote.hidden = !dsActive;
   el.rangeOut.textContent = `${state.wfRange} dB`;
@@ -16884,10 +17472,10 @@ function passband(f) {
   return [f - h, f + h];
 }
 // ---- personal frequency labels: right-click on the spectrum or waterfall to add, edit or remove
-function labelTol(f) { const m = state.modes[state.band]; return isSSB(m) || m === "CW" || ["RTTY", "PSK31", "HELL", "NAVTEX", "DSC", "FAX", "SSTV"].includes(m) ? 300 : Math.max(500, (state.steps[state.band] || 5000) / 2); }
+function labelTol(f) { const m = state.modes[state.band]; return isSSB(m) || m === "CW" || ["RTTY", "PSK31", "HELL", "NAVTEX", "DSC", "FAX", "SSTV"].includes(m) ? 300 : Math.max(500, (stepNow() || 5000) / 2); }
 function labelsOk() { if (!Array.isArray(state.labels)) state.labels = []; return state.labels; }   // (a malformed saved setting must never stop the display)
 function labelNear(f, tol) { let best = null, bd = Infinity; for (const L of labelsOk()) { if (!L || !Number.isFinite(L.f)) continue; const d = Math.abs(L.f - f); if (d <= tol && d < bd) { best = L; bd = d; } } return best; }
-function labelSnap(f) { const m = state.modes[state.band], st = isSSB(m) || m === "CW" ? 100 : (state.steps[state.band] || 1000); return Math.round(f / st) * st; }
+function labelSnap(f) { const m = state.modes[state.band], st = isSSB(m) || m === "CW" ? 100 : (stepNow() || 1000); return Math.round(f / st) * st; }
 let lblEditing = null;
 function openCtxMenu(e) {
   e.preventDefault(); closeCtxMenu();
@@ -16916,7 +17504,37 @@ function saveLabel() {
   else { state.labels.push({ f: lblEditing.f, name }); if (state.labels.length > 1000) state.labels.shift(); }
   lblEditing = null; saveState(); renderTunedLabel(true);
 }
+// (from 3.3) the VLF and LF stations, labelled on the spectrum (below 100 kHz and the time signals up to 78 kHz): the
+//  time signals, Grimeton's SAQ on its days, and the navy transmitters. Drawn in grey under your own labels, with what each is
+//  on hover. Tuning below 100 kHz depends on the stick and its input: an ordinary stick hears little there
+const LF_STATIONS = [
+  [17.2e3, "SAQ", "SAQ, Grimeton, Sweden: the 1924 Alexanderson alternator, in Morse, on a few days a year (Alexanderson Day, Christmas Eve)"],
+  [16.4e3, "JXN", "JXN, Norway: navy (MSK data)"], [18.2e3, "VTX", "VTX, India: navy (MSK data)"], [18.3e3, "HWU", "HWU, Rosnay, France: navy (MSK data)"],
+  [19.6e3, "GQD", "GQD, Anthorn, UK: Royal Navy (MSK data)"], [19.8e3, "NWC", "NWC, Exmouth, Australia: navy (MSK data)"],
+  [20.27e3, "ICV", "ICV, Tavolara, Italy: navy (MSK data)"], [21.4e3, "NPM", "NPM, Lualualei, Hawaii: US Navy (MSK data)"],
+  [23.4e3, "DHO38", "DHO38, Rhauderfehn, Germany: navy (MSK data)"], [24e3, "NAA", "NAA, Cutler, Maine, USA: US Navy (MSK data)"],
+  [24.8e3, "NLK", "NLK, Jim Creek, Washington, USA: US Navy (MSK data)"], [25.2e3, "NML", "NML, LaMoure, North Dakota, USA: US Navy (MSK data)"],
+  [26.7e3, "TBB", "TBB, Bafa, Turkey: navy (MSK data)"],
+  [40e3, "JJY 40", "JJY, Fukushima, Japan: time signal"], [60e3, "MSF · WWVB · JJY", "60 kHz time signals: MSF (Anthorn, UK), WWVB (Fort Collins, USA) and JJY (Kyushu, Japan)"],
+  [66.66e3, "RBU", "RBU, Moscow, Russia: time signal"], [68.5e3, "BPC", "BPC, Shangqiu, China: time signal"], [77.5e3, "DCF77", "DCF77, Mainflingen, Germany: time signal"]];
+const lfStationAt = (f, tol = 150) => LF_STATIONS.find(([k]) => Math.abs(f - k) <= tol) || null;
+function drawLfLabels(ctx, v, W, plotH) {
+  if (v.lo > 80e3) return;
+  const vis = LF_STATIONS.filter(([f]) => f >= v.lo && f <= v.hi); if (!vis.length) return;
+  ctx.save(); ctx.font = `600 ${10 * dpr}px Barlow Semi Condensed, sans-serif`; ctx.textBaseline = "top";
+  let lastEnd = -1e9; const y = 48 * dpr;
+  for (const [f, name] of vis) {
+    const x = (f - v.lo) / (v.hi - v.lo) * W, w = ctx.measureText(name).width + 8 * dpr;
+    ctx.fillStyle = "rgba(170,178,168,.35)"; ctx.fillRect(Math.round(x), y + 13 * dpr, 1, plotH - y - 13 * dpr);
+    if (x - w / 2 < lastEnd + 3 * dpr) continue;
+    ctx.fillStyle = "rgba(20,24,22,.85)"; ctx.fillRect(x - w / 2, y, w, 13 * dpr);
+    ctx.strokeStyle = "rgba(170,178,168,.55)"; ctx.lineWidth = 1; ctx.strokeRect(x - w / 2 + .5, y + .5, w - 1, 13 * dpr - 1);
+    ctx.fillStyle = "#d4d9d0"; ctx.fillText(name, x - w / 2 + 4 * dpr, y + 1.5 * dpr); lastEnd = x + w / 2;
+  }
+  ctx.restore();
+}
 function drawLabels(ctx, v, W, plotH) {
+  drawLfLabels(ctx, v, W, plotH);
   if (!labelsOk().length) return;
   const vis = state.labels.filter(L => L && Number.isFinite(L.f) && L.f >= v.lo && L.f <= v.hi).sort((a, b) => a.f - b.f);
   ctx.save(); ctx.font = `600 ${10.5 * dpr}px Barlow Semi Condensed, sans-serif`; ctx.textBaseline = "top";
@@ -16968,7 +17586,8 @@ function recallSlot(i) {
 let tunedLabelAt = 0;
 function renderTunedLabel(force) {
   const now = performance.now(); if (!force && now - tunedLabelAt < 250) return; tunedLabelAt = now;
-  const L = running ? labelNear(curFreq(), labelTol(curFreq())) : null;
+  let L = running ? labelNear(curFreq(), labelTol(curFreq())) : null;
+  if (!L && running && curFreq() < 80e3) { const s = lfStationAt(curFreq()); if (s) L = { name: s[1] }; }   // (from 3.3: the LF stations)
   el.tunedLabel.hidden = !L; if (L && el.tunedLabel.textContent !== L.name) el.tunedLabel.textContent = L.name;
 }
 // ---- the logbook: time (UTC), frequency, mode, signal (average and peak S/N), station, notes
@@ -17393,7 +18012,7 @@ const exactModes = () => ["USB", "LSB", "CW", "FAX", "RTTY", "NAVTEX", "DSC", "P
 function snap(f) {
   if (state.modes[state.band] === "CW") return Math.round(f / 10) * 10;
   if (exactModes()) return Math.round(f / 100) * 100;
-  const st = state.steps[state.band], off = gridOffset(st); return Math.round((f - off) / st) * st + off;
+  const st = stepNow(), off = gridOffset(st); return Math.round((f - off) / st) * st + off;
 }
 // Is there a signal within a few pixels of the click? Uses the time-averaged spectrum.
 function signalNear(px, v, minDb = 10) {
@@ -17581,7 +18200,7 @@ function peakHoverMove(cv, e) {                           // called from mousemo
 // used to tune out of the band and drop into free tuning. It now lands on the band edge.
 function snapInBand(f) {
   const [lo, hi] = tuneSpan();
-  const st = state.modes[state.band] === "CW" ? 10 : exactModes() ? 100 : state.steps[state.band];
+  const st = state.modes[state.band] === "CW" ? 10 : exactModes() ? 100 : stepNow();
   let x = snap(Math.min(hi, Math.max(lo, f)));
   if (x < lo) x += st; if (x > hi) x -= st;
   return Math.min(hi, Math.max(lo, x));
@@ -17640,7 +18259,7 @@ for (const cv of [el.specCanvas, el.wfCanvas]) {
     if (a.kind === "step") { step(a.dir); return; }
     // Free tuning (General coverage) has no band edges: anywhere the tuner reaches is fair game, even where the
     // display runs over a named band (e.g. 252 kHz with medium wave in view). Only the tuner's own limits apply.
-    if (state.band === "GEN") { if (bandFor(a.f) === null) { setStatus("Outside the tuner's range: 100 kHz to 1766 MHz", true); return; } }
+    if (state.band === "GEN") { if (bandFor(a.f) === null) { setStatus("Outside the tuner's range: 10 kHz to 1766 MHz", true); return; } }
     else if (!(bandViewSpan() && hwKind === "band") && bandFor(a.f) !== state.band) { setStatus("That's outside the current band", true); return; }
     if (a.ssb && a.ssb !== state.modes[state.band]) selectMode(a.ssb, "");   // (the usual sideband for that frequency)
     tune(a.f, a.kind === "signal");     // a signal also becomes the new centre of the view
@@ -18268,7 +18887,11 @@ function enterChip(i, freq) {
   // Ham bands (and airband, Mystery) always open in their own mode: those never change. A broadcast band
   // remembers AM or SAM (a listening preference), nothing else. (Frequency and step are still remembered.)
   const keep = keepDecoder(before, f);
-  const want = keep ? { mode: keep, sb: "" } : ham ? { mode: defMode, sb: "" } : stored.mode === "AM" || stored.mode === "SAM" ? stored : null;
+  // (from 3.3: back to a ham, air or other service band, by its tab or its key: the mode you were using there, if you chose
+  //  one: FT8 on 14.074 comes back as FT8, not as 20 m's usual USB. Reached by a frequency (typed, a memory, AUTO): the
+  //  band's own mode, as before, for whatever set the frequency to set its mode too)
+  const back = freq == null && ham && stored.mode && stored.mode !== "AUTO" ? { mode: stored.mode, sb: stored.sb || "" } : null;
+  const want = keep ? { mode: keep, sb: "" } : back ? back : ham ? { mode: defMode, sb: "" } : stored.mode === "AM" || stored.mode === "SAM" ? stored : null;
   state.swBand = i; state.swGroup = grp; (state.lastChip ||= {})[grpOf(i)] = i;
   state.bws.SW = stored.bw || BANDS.SW.bw;       // this band's own filter width (default 6 kHz)
   state.cwBw.SW = stored.cwbw || 250;
@@ -18280,7 +18903,7 @@ function enterChip(i, freq) {
   // Mode: what you last used in this band, else its usual mode. A broadcast band uses AM or SAM:
   // anything else (SSB, CW, FM from another band) returns to AM.
   const cur = state.modes.SW;
-  if (want && (want.mode !== cur || (cur === "SAM" && want.sb && want.sb !== state.samSb))) selectMode(want.mode, want.sb);
+  if (want && (want.mode !== cur || (cur === "SAM" && want.sb && want.sb !== state.samSb))) { try { selectMode(want.mode, want.sb); } catch (e) { if (!back) throw e; selectMode(defMode, ""); } }
   else if (!want && cur !== "AM" && cur !== "SAM") selectMode("AM", "both");
   // Step: what you last used in this band if it suits the mode, else the band's usual step
   const m = state.modes.SW;
@@ -18426,7 +19049,7 @@ el.powerBtn.onclick = async () => {
   if (!libOk) { setStatus("Library failed to load. Check the console.", true); return; }
   // (SDRconnect needs no USB: it works in any browser with WebSockets. From 3.0: with the stick chosen and an SDRconnect
   //  address set, Power on goes on, and SDRconnect stands in for the stick this browser can't use (see autoDevChoose))
-  if (!running && !hasWebUSB() && !window.__sdrDemo && !window.__sdrTestProvider && state.source !== "sdrconnect" && !(state.sdrcAddr && state.autoDevice !== false)) {
+  if (!running && !hasWebUSB() && !window.__sdrDemo && !window.__sdrTestProvider && state.source !== "sdrconnect" && state.source !== "rtltcp" && !(state.sdrcAddr && state.autoDevice !== false)) {
     showUsbNotice(); setStatus("This browser can't use an RTL-SDR stick: set up SDRconnect (Settings → Device), use Chrome or Edge for the stick, or try demo mode", true); return;
   }
   // a press while Power is still switching (either way) is remembered and done as soon as it has finished: before,
@@ -18439,6 +19062,7 @@ el.powerBtn.onclick = async () => {
 let powerBusy = null, powerQueued = false;
 async function powerToggle() {
   if (running && state.source === "sdrconnect") { sdrc.want_on = false; sdrc.stopping = sdrcStop(); }      // (SDRconnect: an orderly stop at power off, below)
+  const tcpWas = running && state.source === "rtltcp"; if (tcpWas) tcp.on = false;      // (from 3.3: rtl_tcp: the connection closed once the radio has stopped)
   if (running) {
     usb.resumeWanted = false;
     cancelSeek(); recStop(); rpClose(); logAtPowerOff();
@@ -18446,6 +19070,7 @@ async function powerToggle() {
     const stopP = radio.stop(), t0 = performance.now();
     const done = await Promise.race([stopP.then(() => true), new Promise(r => setTimeout(() => r(false), 3000))]);
     diagEv("power off", { ms: Math.round(performance.now() - t0), clean: done });
+    if (tcpWas) { tcpStop(); sdrcRender(); }
     if (!done) {
       // (it may still be closing the stick in the background: the next Power on waits for that, so the old
       //  object's late close can't shut the stick under the new one)
@@ -18537,14 +19162,26 @@ function themeApply(t) {
   vfdRGB = getComputedStyle(document.documentElement).getPropertyValue("--vfd-rgb").trim() || "255,176,0";
   wfColoursApply();          // (the matching waterfall follows the display colour)
 }
+// (from 3.3) the slim console: kept like the side panel (state.conSlim), full until it's chosen
+function conApply() {
+  const app = document.querySelector(".app"), b = document.getElementById("conBtn"), s = !!state.conSlim;
+  app.classList.toggle("conslim", s);
+  if (b) { b.textContent = s ? "Full ▴" : "Slim ▾"; b.setAttribute("aria-pressed", String(s));
+    b.title = s ? "Show the full console again: the tuning dial, the meter's scale, CPU and frame rates (C)"
+                : "Slim console: fold the console to one line, so the spectrum and waterfall get more height (the dial is left out; tune on the spectrum, with the keys or the wheel) (C)"; }
+  window.dispatchEvent(new Event("resize"));            // (the spectrum and waterfall take up the new height)
+}
 function sideApply() {
   const app = document.querySelector(".app"), b = document.getElementById("sideBtn"), h = !!state.sideHidden;
   app.classList.toggle("sidehide", h);
+  setTimeout(() => { try { jlPlace(); } catch {} }, 60);
   if (b) { b.textContent = h ? "◂ Panel" : "Panel ▸"; b.setAttribute("aria-pressed", String(h)); b.classList.toggle("lit", h);
-    b.title = h ? "Show the side panel again" : "Hide the side panel, so the spectrum and waterfall use the full width (the panel comes back with the same button)"; }
+    b.title = h ? "Show the side panel again (P)" : "Hide the side panel, so the spectrum and waterfall use the full width (the panel comes back with the same button) (P)"; }
 }
 setTimeout(() => {
-  themeApply(state.theme); sideApply();
+  themeApply(state.theme); sideApply(); conApply();
+  { const xb = document.getElementById("dxBtn"); if (xb) xb.onclick = dxToggle; }
+  { const cb = document.getElementById("conBtn"); if (cb) cb.onclick = () => { state.conSlim = !state.conSlim; conApply(); saveStateNow(); setStatus(state.conSlim ? "Slim console: Full ▴ brings back the dial and the rest" : "Full console"); }; }
   if (!["classic", "turbo", "inferno", "ice", "grey", "match", "cb"].includes(state.wfColours)) state.wfColours = "classic";
   const gc = document.getElementById("glowChk"); if (gc) { gc.checked = !!state.glow; gc.onchange = () => { state.glow = gc.checked; themeApply(state.theme); saveStateNow(); }; }
   const ws = document.getElementById("wfColSel"); if (ws) { ws.value = state.wfColours; ws.onchange = () => { state.wfColours = ws.value; wfColoursApply(); saveStateNow(); }; }
@@ -18571,6 +19208,7 @@ async function autoDevChoose() {   // returns SDRconnect's connection result whe
   if (autoDev.handover) { const r = autoDev.handover; autoDev.handover = null; return r; }       // (from 3.0: the fallback after the chooser, below)
   autoDev.askFirst = false;
   if (autoDev.pref && (state.source || "rtl") !== autoDev.pref) autoDevSwitch(autoDev.pref);     // (the user's choice first again)
+  if ((state.source || "rtl") === "rtltcp") return null;           // (from 3.3: rtl_tcp: always as chosen, nothing standing in)
   autoDev.note = null; if (state.autoDevice === false) return null;
   if (autoDev.explicit) { autoDev.explicit = false; return null; }     // (just chosen in Settings: that device, as chosen)
   const pref = state.source || "rtl", addr = state.sdrcAddr;
@@ -18685,6 +19323,12 @@ async function powerOn() {
   if (state.source === "sdrconnect") { const un = document.getElementById("usbNotice"); if (un) un.hidden = true; }     // (from 3.0: SDRconnect in use: the no-USB notice no longer applies)
   if ((state.source || "rtl") === "rtl" && !hasWebUSB() && !window.__sdrDemo && !window.__sdrTestProvider) {     // (from 3.0: SDRconnect didn't answer, and the stick can't be used here)
     showUsbNotice(); setStatus("SDRconnect didn't answer, and this browser can't use an RTL-SDR stick: check SDRconnect, or use Chrome or Edge for the stick", true); return; }
+  // (from 3.3: rtl_tcp: connected first, as SDRconnect is; no stand-in device either way: what's wrong is said instead)
+  if (state.source === "rtltcp" && !window.__sdrDemo) {
+    if (!tcp.ws || tcp.ws.readyState !== 1 || tcp.status !== "connected") { setStatus(`Connecting to rtl_tcp at ${tcpUrl(state.tcpAddr) || "(no address set)"}…`);
+      const r = await tcpConnect(state.tcpAddr); if (!r.ok) { setStatus(r.error, true); return; } }
+    tcp.on = true; tcpApplyAll();
+  }
   // (network mode: SDRconnect connected first, and its IQ stream switched on: no USB permission step)
   if (state.source === "sdrconnect" && !window.__sdrDemo) {
     if (sdrc.stopping) { setStatus("Waiting for SDRconnect to finish stopping…"); await sdrc.stopping; sdrc.stopping = null; }
@@ -18762,7 +19406,7 @@ function setStep(st) {
 }
 el.stepSel.onchange = e => setStep(Number(e.target.value));
 el.stepBadge.onclick = () => {
-  const c = stepChoices(), i = c.indexOf(state.steps[state.band]);
+  const c = stepChoices(), i = c.indexOf(stepNow());
   const st = c[(i + 1) % c.length]; setStep(st); setStatus(`Tuning step ${stepTxt(st)}`);
 };
 el.rateSel.onchange = e => { if (wfb.paused) { e.target.value = String(state.rate); pausedMsg(); return; } if (sdrcPan.on) { sdrcPan.on = false; el.panBtn.classList.remove("lit"); el.panBtn.setAttribute("aria-pressed", "false"); } state.rate = Number(e.target.value); saveState(); render(); applyRate(); spanRender(); };
@@ -18854,7 +19498,8 @@ el.avgBtn.onclick = () => { state.specAvg = !state.specAvg; if (sx.avg && state.
 el.alertBtn.onclick = () => { state.newSig = state.newSig === "flash" ? "off" : "flash"; sx.key = ""; saveState(); renderSpecBtns();
   if (state.newSig !== "off" && state.lowPower) { setStatus("New-signal alerts are paused while Low-power mode is on", true); return; }
   setStatus(state.newSig === "off" ? "New-signal alerts off" : "New-signal alerts: flash (learning the band for 10 s)"); };
-el.agcSeg.addEventListener("click", e => { const b = e.target.closest("button[data-agc]"); if (!b) return; state.agcSpeed = b.dataset.agc; saveState(); renderAgc(); setStatus(`AGC: ${b.textContent}`); });
+el.agcSeg.addEventListener("click", e => { const b = e.target.closest("button[data-agc]"); if (!b) return; const m = state.modes[state.band], am = m === "AM" || m === "SAM";
+  if (am) state.agcAm = b.dataset.agc; else state.agcSpeed = b.dataset.agc; saveState(); renderAgc(); agcSpeedApply(demodulator?.demod); setStatus(`AGC (${am ? "AM and SAM" : "SSB and CW"}): ${b.textContent}`); });
 el.lpBadge.onclick = () => openSetting("lpChk");
 el.lpYes.onclick = () => setLowPower(true);
 el.lpNo.onclick = () => { el.lpNoteBox.hidden = true; };
@@ -20444,7 +21089,7 @@ function jumpTo(hz) {
   if (pausedBlock()) return false;
   const before = state.modes[state.band];
   const b = bandFor(hz);
-  if (!b) { setStatus("Outside the tuner's range: 100 kHz to 1766 MHz", true); return false; }
+  if (!b) { setStatus("Outside the tuner's range: 10 kHz to 1766 MHz", true); return false; }
   // entering general coverage from a band: a sensible mode for the frequency (you can change it)
   // (from 2.2: 108-118 MHz, aircraft navigation (VOR and ILS beacons), is AM, in 50 kHz channels, like the airband above it)
   const genKind = f => f < 30e6 ? "hf" : f >= 108e6 && f < 118e6 ? "nav" : "vhf";
@@ -20523,7 +21168,7 @@ document.addEventListener("keydown", e => {
 }, true);
 document.querySelector(".readout").addEventListener("wheel", onScopeWheel, { passive: false });   // the whole readout panel
 // (3.0) the tuning dial under the frequency (a separate script at the end of the page) reads and tunes through these
-window.__dial = Object.freeze({ cur: () => curFreq(), tune: hz => tune(hz), step: dir => step(dir), steps: () => state.steps[state.band], span: () => tuneSpan(), view: () => displayView(),
+window.__dial = Object.freeze({ cur: () => curFreq(), tune: hz => tune(hz), step: dir => step(dir), steps: () => stepNow(), span: () => tuneSpan(), view: () => displayView(),
   mems: () => memMarksGet(), recall: i => onMem(i) });
 // ---- keyboard shortcuts: the reference list (the top bar's keyboard button and the help panel show it)
 const KBD = [
@@ -20545,6 +21190,9 @@ const KBD = [
     [["+", "−"], "Zoom in / out"],
     [["Space"], "Pause / resume the waterfall (in replay: play)"],
     [["F"], "Full screen / kiosk mode on or off"],
+    [["P"], "Side panel: hide / show"],
+    [["C"], "Console: slim / full"],
+    [["X"], "DX (FM, LW, MW, SW): on / off"],
   ]],
   ["Panels", [
     [["K"], "This list"],
@@ -20612,6 +21260,9 @@ if (window.__sdrDemo && new URLSearchParams(location.search).has("selftest")) {
       //  the background, and a full self-test is often left running behind another window)
       marksNow() { const keep = memHits, W = el.specCanvas.width || 1000, H = el.specCanvas.height || 200, c = document.createElement("canvas"); c.width = W; c.height = H;
         try { drawMemMarks(c.getContext("2d"), displayView(), W, Math.max(40, H - 20 * dpr)); return memHits.map(h => h.i); } finally { memHits = keep; } } },
+    // (from 3.3) rtl_tcp's parts, for checks against a pretend rtl_tcp in the page (window.__tcpWsFactory)
+    dx, dxActive, dxSetIf,      // (from 3.3)
+    rtltcp: { tcp, connect: tcpConnect, gen: tcpGen, cmdBytes: tcpCmdBytes, stop: tcpStop, applyAll: tcpApplyAll, settleMs: tcpSettleMs, url: tcpUrl, tunerName: tcpTunerName, gainStoreKey },
     seek, renderFt8, get seeking() { return seeking; }, get scan() { return scan; }, scanToggle, get rttyTwin() { return rttyTwin; },
     get stick() { return { centre: hwCenter, tuned: radio?.getFrequency?.() ?? null }; }, clock: { measured: clockMeasured, age: clockAge, store: clockStore, report: clockReportHtml, setOff: ft8SetOff },
     get decoderFailed() { return { psk: pskFailed, hell: hellFailed, acars: acarsFailed, dsc: dscFailed, sstv: sstvFailed, rtty: rttyFailed, cw: cwFailed, nav: navFailed, fax: faxFailed, rds: rdsFailed }; },
@@ -20707,6 +21358,10 @@ document.addEventListener("keydown", e => {
   const k = e.key;
   if (k === "k" || k === "K") { e.preventDefault(); el.kbdPanel.hidden ? kbdShow(true) : kbdHide(); return; }
   if ((k === "f" || k === "F") && !fsBtn.hidden) { e.preventDefault(); fsBtn.click(); return; }
+  // (from 3.3) P: the side panel; C: the console, full or slim. Only where the layout has them (not on a phone)
+  if (k === "p" || k === "P") { const b = document.getElementById("sideBtn"); if (b && b.offsetParent !== null) { e.preventDefault(); b.click(); } return; }
+  if (k === "x" || k === "X") { const b = document.getElementById("dxBtn"); if (b && !b.hidden) { e.preventDefault(); dxToggle(); } return; }     // (from 3.3: DX)
+  if (k === "c" || k === "C") { const b = document.getElementById("conBtn"); if (b && b.offsetParent !== null) { e.preventDefault(); b.click(); } return; }
   if (k === "a" || k === "A") { const b = el.modeBar.querySelector('button[data-key="AUTO:"]'); if (b && !b.disabled) { e.preventDefault(); b.click(); } return; }
   // (the waterfall paused, with its history: Up and Down move through time (Down older), not the volume)
   if ((k === "ArrowUp" || k === "ArrowDown") && !arrowsIn(e.target) && wfb.paused && wfb.ring && wfb.rows.length > el.wfCanvas.height) {
@@ -20807,6 +21462,7 @@ async function readBiasPin() {
 async function confirmBias() {
   if (state.source === "sdrconnect" && !window.__sdrDemo) return;      // (an RSP: its bias-tee is SDRconnect's; nothing claimed here)
   if (!running) return;
+  if (state.source === "rtltcp" && !window.__sdrDemo) { setStatus(state.biasTee ? "Bias-tee ON: asked of rtl_tcp (it can't say whether the stick did it)" : "Bias-tee off: asked of rtl_tcp"); return; }     // (from 3.3)
   const pin = await readBiasPin();
   if (pin === null) { setStatus(state.biasTee ? "Bias-tee ON: DC power on the antenna port" : "Bias-tee off"); return; }
   if (pin === !!state.biasTee) setStatus(state.biasTee ? "Bias-tee ON: confirmed by the stick (4.5 V on the antenna port)" : "Bias-tee off: confirmed by the stick");
@@ -20860,7 +21516,7 @@ if (window.__sdrDemo) {
   el.demoFold.hidden = false;
   let last = null, html = "";
   DEMO_TOUR.forEach((it, i) => {
-    if (it.group !== last) { html += `<div class="demogrp">${it.group === "sat" ? "Satellite (Doppler)" : it.group === "LW" ? "Long wave (LW, 100–500 kHz)" : it.group === "MWST" ? "Medium wave: AM stereo (C-QUAM)" : it.group === "wx" ? "Weather radio (USA and Canada): SAME alerts" : it.group === "DRM" ? "Shortwave, 25 m band: DRM digital radio" : it.group === "DAB" ? "VHF Band III: DAB digital radio" : it.group === "SW" ? "Shortwave, 49 m band: one station per filter" : it.group === "41" ? "Shortwave, 40 and 41 m: SSB, CW and data modes" : it.group === "myst" ? "Mystery" : it.group === "cal" ? "Time station: try Frequency calibration" : it.group === "navtex" ? "NAVTEX (518 kHz)" : it.group === "sstv" ? "20 m ham band: PSK, FT8, FT4, WSPR, Hellschreiber, SSTV" : it.group === "dsc" ? "DSC (8 MHz maritime)" : it.group === "air" ? "Airband: ACARS" : it.group === "vhf" ? "VHF: AIS (ships) and APRS (2 m)" : "FM"}</div>`; last = it.group; }
+    if (it.group !== last) { html += `<div class="demogrp">${it.group === "sat" ? "Satellite (Doppler)" : it.group === "LW" ? "Long wave (LW, 10–500 kHz)" : it.group === "MW" ? "Medium wave: DX at night" : it.group === "MWST" ? "Medium wave: AM stereo (C-QUAM)" : it.group === "wx" ? "Weather radio (USA and Canada): SAME alerts" : it.group === "DRM" ? "Shortwave, 25 m band: DRM digital radio" : it.group === "DAB" ? "VHF Band III: DAB digital radio" : it.group === "SW" ? "Shortwave, 49 m band: one station per filter" : it.group === "41" ? "Shortwave, 40 and 41 m: SSB, CW and data modes" : it.group === "myst" ? "Mystery" : it.group === "cal" ? "Time station: try Frequency calibration" : it.group === "navtex" ? "NAVTEX (518 kHz)" : it.group === "sstv" ? "20 m ham band: PSK, FT8, FT4, WSPR, Hellschreiber, SSTV" : it.group === "dsc" ? "DSC (8 MHz maritime)" : it.group === "air" ? "Airband: ACARS" : it.group === "vhf" ? "VHF: AIS (ships) and APRS (2 m)" : "FM"}</div>`; last = it.group; }
     html += `<button class="demoitem" data-i="${i}"><b>${it.label}</b><span>${it.what}</span></button>`;
   });
   el.demoList.innerHTML = html;
@@ -21128,7 +21784,7 @@ function scopePicture(scale = 1) {
   g.textBaseline = "middle"; g.fillStyle = vfdA(1); g.font = `600 ${Math.round(17 * d)}px "Share Tech Mono","Courier New",monospace`;
   g.fillText(`${txt(el.freqDisplay.textContent)} ${txt(el.freqUnit.textContent)}  ${mode}  ${txt(el.bandName.textContent)}`.slice(0, 160), 8 * d, head * 0.32);
   g.fillStyle = "#9b9387"; g.font = `400 ${Math.round(12 * d)}px "Barlow Semi Condensed","Arial Narrow",sans-serif`;
-  const src = state.source === "sdrconnect" ? "SDRconnect" : window.__sdrDemo ? "demo" : isV4() ? "RTL-SDR Blog V4" : "RTL-SDR";
+  const src = state.source === "sdrconnect" ? "SDRconnect" : state.source === "rtltcp" && !window.__sdrDemo ? "rtl_tcp" : window.__sdrDemo ? "demo" : isV4() ? "RTL-SDR Blog V4" : "RTL-SDR";
   g.fillText(`${txt(el.meterVal.textContent)} · ${txt(el.meterSnr.textContent)} · ${new Date().toISOString().slice(0, 19).replace("T", " ")} UTC · ${src} · OFFgrid-SDR ${APP_VERSION}`, 8 * d, head * 0.76);
   g.drawImage(s, 0, head); g.drawImage(w, 0, head + hS); if (o.width) g.drawImage(o, 0, head + hS);
   try { const v = displayView(), x = Math.round((curFreq() - v.lo) / (v.hi - v.lo) * W) + 0.5;
@@ -21215,7 +21871,7 @@ startFrameLoop();
     if (b < hi) { const x = (b - lo) / hzPx; g.fillRect(x, 0, W - x, H); g.fillStyle = `rgba(${rgb},.5)`; g.fillRect(x - dpr, 0, 2 * dpr, H); }
     // ticks
     const base = H - 3 * dpr;
-    for (let f = Math.ceil(lo / minor) * minor; f <= hi; f += minor) {
+    for (let f = Math.max(0, Math.ceil(lo / minor) * minor); f <= hi; f += minor) {     // (from 3.3: no scale below 0 Hz, now that LW starts at 10 kHz)
       const x = Math.round((f - lo) / hzPx) + .5, isMaj = Math.abs(f / major - Math.round(f / major)) < 1e-6, isMid = !isMaj && Math.abs((f / major) * 2 - Math.round((f / major) * 2)) < 1e-6;
       const h = (isMaj ? 13 : isMid ? 8 : 5) * dpr, inBand = f >= a && f <= b;
       g.fillStyle = `rgba(${rgb},${inBand ? (isMaj ? .9 : .45) : .18})`; g.fillRect(x - (isMaj ? dpr * .5 : 0), base - h, isMaj ? dpr * 1.5 : dpr, h);
